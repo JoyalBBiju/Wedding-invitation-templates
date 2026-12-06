@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jerry & Jefi — Wedding Invitation</title>
+  <link rel="icon" href="data:,">
+
+  <!-- Social Share Preview Card (WhatsApp, iMessage, Facebook, Instagram) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jerry &amp; Jefi" />
+  <meta property="og:description" content="We invite you to the wedding of Jerry &amp; Jefi | Wednesday, January 27, 2027 | Hill Garden Auditorium Manjakala" />
+  <meta property="og:image" content="https://YOUR-LIVE-DOMAIN.com/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://YOUR-LIVE-DOMAIN.com/" />
+
+  <!-- Twitter / X Large Card Support -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jerry &amp; Jefi" />
+  <meta name="twitter:description" content="We invite you to the wedding of Jerry &amp; Jefi | Wednesday, January 27, 2027 | Hill Garden Auditorium Manjakala" />
+  <meta name="twitter:image" content="https://YOUR-LIVE-DOMAIN.com/og-preview.png" />
+
+  <!-- ChungDoi Typography Stack -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Viaoda+Libre&family=The+Nautigal:wght@400;700&family=Ms+Madi&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cdBeige: '#FFF7EB',
+            cdRed: '#511419',
+            cdCream: '#ECE4D8',
+            cdGold: '#B58B2F'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+            nautigal: ['"The Nautigal"', 'cursive'],
+            viaoda: ['"Viaoda Libre"', 'cursive'],
+            madi: ['"Ms Madi"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F3F4F6;
+      color: #511419;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    body.locked {
+      overflow: hidden;
+    }
+
+    /* Fullscreen Burgundy Cover Gate */
+    #cover-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at center, #5E171D 0%, #460E13 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #cover-gate.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .cover-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background-color: #FFF9F0;
+      border-radius: 6px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      padding: 36px 28px 40px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cover-card-paper {
+      position: absolute;
+      inset: 0;
+      background-image: url("background.webp");
+      background-size: cover;
+      mix-blend-mode: multiply;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .cover-flower-left {
+      position: absolute;
+      left: -34px;
+      top: 10%;
+      width: 145px;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.2));
+    }
+
+    .cover-flower-right {
+      position: absolute;
+      right: -34px;
+      top: 10%;
+      width: 145px;
+      transform: scaleX(-1);
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(-2px 4px 4px rgba(0,0,0,0.2));
+    }
+
+    @media (max-width: 400px) {
+      .cover-flower-left, .cover-flower-right {
+        width: 115px;
+        left: -28px;
+      }
+      .cover-flower-right {
+        left: auto;
+        right: -28px;
+      }
+    }
+
+    /* Main Mobile-Centered App Container */
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      background-color: #FFF7EB;
+      box-shadow: 0 0 40px rgba(0,0,0,0.08);
+      overflow-x: clip;
+      padding-bottom: 48px;
+    }
+
+    .paper-overlay {
+      background-image: url("background.webp");
+      background-size: 100% auto;
+      background-repeat: repeat-y;
+      mix-blend-mode: multiply;
+      opacity: 0.55;
+    }
+
+    /* Envelope Layering */
+    .envelope-container { 
+      position: relative; 
+      width: 82%; 
+      max-width: 330px; 
+      aspect-ratio: 333/384;
+      margin: 0 auto; 
+    }
+    
+    .envelope-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 1;
+    }
+
+    .envelope-flowers {
+      position: absolute;
+      width: 46%;
+      left: -4%;
+      top: -12%;
+      transform: rotate(-16deg);
+      z-index: 2; 
+      pointer-events: none;
+      filter: drop-shadow(3px 4px 4px rgba(0,0,0,0.3));
+    }
+
+    .envelope-photo { 
+      position: absolute; 
+      width: 64%; 
+      height: 80%; 
+      left: 50%;
+      top: 40%; 
+      transform: translate(-50%, -50%) rotate(12deg); 
+      background: #fff; 
+      padding: 7px 7px 24px 7px; 
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.25); 
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); 
+      z-index: 3;
+    }
+    
+    .envelope-container:hover .envelope-photo { 
+      transform: translate(-50%, -55%) rotate(2deg); 
+    }
+
+    .envelope-cover {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      object-fit: contain;
+      z-index: 10;
+    }
+
+    .swiper-pagination-fraction { color: #511419; font-weight: 600; font-size: 14px; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .animate-spin-slow { animation: spinSlow 6s linear infinite; }
+    @keyframes drFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .animate-float { animation: drFloat 5.5s ease-in-out infinite; }
+    @keyframes wishFadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .wish-enter { animation: wishFadeIn 0.4s ease forwards; }
+  </style>
+</head>
+<body class="font-serif antialiased selection:bg-cdRed selection:text-cdCream locked">
+
+  <!-- Off-screen 200x200 YouTube Player (Required minimum size for YouTube audio playback) -->
+  <div style="position:fixed;left:-9999px;top:0;width:200px;height:200px;pointer-events:none;">
+    <div id="yt-player"></div>
+  </div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <!-- 0. FULLSCREEN OPENING COVER GATE -->
+  <div id="cover-gate">
+    <canvas id="cover-hearts-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <div class="cover-card relative z-10">
+      <div class="cover-card-paper"></div>
+
+      <!-- Left & Right Transparent WebP Floral Clusters -->
+      <img src="image_3be87c6f.webp" alt="" class="cover-flower-left">
+      <img src="image_3be87c6f.webp" alt="" class="cover-flower-right">
+
+      <div class="relative z-10 flex flex-col items-center">
+        <!-- Top Burgundy Heart Circle Badge -->
+        <div class="w-12 h-12 rounded-full bg-cdRed flex items-center justify-center shadow-md mb-5">
+          <svg class="w-5 h-5 text-white fill-white" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <!-- Couple Short Names -->
+        <h1 class="font-viaoda text-[40px] leading-none text-cdRed">Jerry</h1>
+        <span class="text-[18px] text-cdRed/80 my-1">&amp;</span>
+        <h1 class="font-viaoda text-[40px] leading-none text-cdRed">Jefi</h1>
+
+        <!-- Divider with Flourish -->
+        <div class="flex items-center justify-center gap-3 w-44 my-4">
+          <span class="h-[1px] flex-1 bg-cdRed/25"></span>
+          <span class="text-[11px] text-cdRed">❦</span>
+          <span class="h-[1px] flex-1 bg-cdRed/25"></span>
+        </div>
+
+        <!-- Date & Cordially Invites -->
+        <p class="text-[16px] text-cdRed tracking-wide mb-3">January 27, 2027</p>
+        <p class="text-[15px] text-cdRed/85 mb-6">Cordially Invites</p>
+
+        <!-- Open Button -->
+        <button onclick="openInvitation()" class="bg-cdRed text-white px-9 py-2.5 rounded-full text-[15px] font-serif tracking-wide shadow-lg hover:bg-[#681A20] hover:scale-105 transition cursor-pointer">
+          Open
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN INVITATION PAGE -->
+  <div class="app-container">
+    <!-- Local Paper Texture Layer -->
+    <div aria-hidden="true" class="paper-overlay pointer-events-none absolute inset-0 z-0"></div>
+
+    <!-- Subtle Auto-Scroll Status Indicator Pill -->
+    <div id="scroll-status" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-cdRed/90 text-cdCream px-4 py-1.5 rounded-full text-[10px] font-sans uppercase tracking-widest shadow-lg z-40 opacity-0 pointer-events-none transition-opacity duration-300">
+      Auto-Scroll Paused • Tap to Resume
+    </div>
+
+    <!-- Floating Music Button -->
+    <button id="music-toggle" onclick="toggleMusic(event)" title="Play / Pause Music" class="fixed bottom-6 right-6 lg:right-[calc(50%-220px)] w-12 h-12 rounded-full bg-cdRed text-cdGold shadow-2xl flex items-center justify-center border border-cdGold/40 z-40 hover:scale-110 transition hidden cursor-pointer">
+      <i data-lucide="music" id="music-icon" class="w-5 h-5"></i>
+    </button>
+
+    <!-- 1. HERO ENVELOPE HEADER -->
+    <header class="relative z-10 flex flex-col items-center px-8 pt-14 pb-12 text-center">
+      <img alt="" aria-hidden="true" src="castle-background.webp" class="pointer-events-none absolute max-w-none object-contain opacity-[0.12] left-1/2 top-[24%] w-[165%] -translate-x-1/2 mix-blend-multiply">
+
+      <p class="relative z-10 text-[14px] tracking-[0.2em] uppercase font-semibold text-cdRed mb-12">
+        KEEP THE DATE FREE
+      </p>
+
+      <!-- 3D Layered Envelope -->
+      <div class="envelope-container animate-float cursor-pointer" onclick="startMusicAndScroll(event)">
+        <img src="envelope-background.webp" class="envelope-bg" alt="" />
+        <img src="image_3be87c6f.webp" class="envelope-flowers" alt="" />
+        
+        <div class="envelope-photo">
+          <img src="https://assets.chungdoi.com/photo-library/design/e09fe5c3c00e2895ad82c84c14efb7fbc9caa15c14eb7f484943e682ed49e4c6.webp" class="w-full h-full object-cover" alt="Jerry & Jefi" />
+        </div>
+        
+        <img src="envelope-cover.webp" class="envelope-cover" alt="" />
+      </div>
+
+      <!-- Couple Short Names -->
+      <div class="relative z-10 mt-14 flex flex-col items-center gap-4">
+        <p class="font-viaoda text-[44px] leading-none text-cdRed">Jerry</p>
+        <span aria-hidden="true" class="pointer-events-none absolute top-[45%] -translate-y-1/2 font-nautigal text-[96px] leading-none text-cdRed/15">&amp;</span>
+        <p class="font-viaoda text-[44px] leading-none text-cdRed">Jefi</p>
+      </div>
+    </header>
+
+    <!-- 2. CEREMONY INFO DARK RED CARD -->
+    <section id="ceremony-section" class="relative z-10 mx-auto w-[88%] mb-16" data-aos="fade-up">
+      <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -right-[14%] bottom-[16%] z-20 w-[42%] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
+
+      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-6 py-10 text-center text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
+        <img src="background.webp" alt="" class="pointer-events-none absolute inset-0 size-full object-cover mix-blend-multiply opacity-35">
+
+        <div class="relative z-10 flex flex-col items-center gap-6">
+          <h2 class="text-[20px] font-bold uppercase tracking-[0.05em]">CEREMONY INFO</h2>
+
+          <!-- Families Grid -->
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-x-4 text-center w-full">
+            <div>
+              <p class="text-[12px] text-cdCream/70 italic mb-1">Mr. &amp; Mrs.</p>
+              <p class="text-[11px] font-bold uppercase tracking-wide">Baby Kutty V.T</p>
+              <p class="text-[11px] font-bold uppercase tracking-wide">Susamma Baby</p>
+              <p class="text-[9px] text-cdCream/75 mt-2 font-sans leading-relaxed">Vallamthitta Kripalayam<br/>Manjakala P.O, Kunnicode</p>
+            </div>
+            <div class="h-[65px] w-[1px] bg-cdCream/35"></div>
+            <div>
+              <p class="text-[12px] text-cdCream/70 italic mb-1">Mr. &amp; Mrs.</p>
+              <p class="text-[11px] font-bold uppercase tracking-wide">P. Joy</p>
+              <p class="text-[11px] font-bold uppercase tracking-wide">Susamma Joy</p>
+              <p class="text-[9px] text-cdCream/75 mt-2 font-sans leading-relaxed">Pookuzhivila Veedu<br/>Podiyattuvila P.O, Valakom</p>
+            </div>
+          </div>
+
+          <p class="text-[16px] italic text-cdCream/90 max-w-[260px] leading-relaxed">
+            We joyfully announce the wedding of our children
+          </p>
+
+          <!-- Full Names -->
+          <div class="flex flex-col items-center gap-2 my-2">
+            <h3 class="font-viaoda text-[42px] leading-tight text-cdCream">Jerin T Baby</h3>
+            <span class="font-madi text-[34px] text-cdCream/80">&amp;</span>
+            <h3 class="font-viaoda text-[42px] leading-tight text-cdCream">Jefi Joy</h3>
+          </div>
+
+          <!-- Church Ceremony Date & Time -->
+          <div class="flex flex-col items-center gap-3 pt-2">
+            <p class="text-[15px] leading-snug text-cdCream/85">
+              WEDDING CEREMONY AT<br/>
+              <span class="font-semibold text-cdCream">Trinity Marthoma Church, Manjakala</span>
+            </p>
+            <div class="flex items-center justify-between w-[190px] text-[12px] uppercase tracking-wider text-cdCream/75 mt-1">
+              <span>AT 11:30 AM</span>
+              <span>WEDNESDAY</span>
+            </div>
+            <div class="flex items-center justify-center gap-4">
+              <span class="text-[42px] leading-none">27</span>
+              <div class="h-[44px] w-px bg-cdCream/40"></div>
+              <div class="flex flex-col items-start text-left text-[14px] uppercase tracking-wider">
+                <span>JANUARY</span>
+                <span>2027</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 3D COVERFLOW PHOTO GALLERY -->
+    <section class="relative z-10 py-6" data-aos="fade-up">
+      <img src="castle-background.webp" alt="" class="pointer-events-none absolute -top-[8%] left-1/2 -translate-x-1/2 w-[150%] max-w-none opacity-[0.1] mix-blend-multiply">
+      
+      <h2 class="text-[20px] font-bold uppercase tracking-[0.05em] text-center text-cdRed mb-6">PHOTO GALLERY</h2>
+      
+      <div class="swiper wedding-coverflow w-full py-4">
+        <div class="swiper-wrapper flex items-center">
+          <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/ecea39f444a73e23fd954fe352773eb4b8aee4ef2456ac19fb2509ddb8d86036.webp" class="w-full h-full object-cover rounded-xl" /></div>
+          <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/04a8649ceee2eff332103538e1ac6b36728133acea44620459cff461f1cc47dc.webp" class="w-full h-full object-cover rounded-xl" /></div>
+          <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/df9b8ca873278251b614e7201c133b5377ec27d832075fe4bb474127f7f9a91a.webp" class="w-full h-full object-cover rounded-xl" /></div>
+          <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/93361e2e48d6da5a00639fc4b690f1ecdf73283ccad851e9195d245102b0a4ea.webp" class="w-full h-full object-cover rounded-xl" /></div>
+          <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/93f7b08399279d6a858cab89086a5653e4f396acc5161de76b3f11c8027e4bce.webp" class="w-full h-full object-cover rounded-xl" /></div>
+        </div>
+        <div class="swiper-pagination !relative !mt-6"></div>
+      </div>
+    </section>
+
+    <!-- 4. RECEPTION INFO & CALENDAR -->
+    <section class="relative z-10 mx-auto w-[88%] my-12" data-aos="fade-up">
+      <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -left-[15%] -top-[12%] z-20 w-[34%] scale-x-[-1] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
+
+      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-6 py-10 text-center text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
+        <img src="background.webp" alt="" class="pointer-events-none absolute inset-0 size-full object-cover mix-blend-multiply opacity-35">
+
+        <div class="relative z-10 space-y-6">
+          <h2 class="text-[20px] font-bold uppercase tracking-[0.05em]">RECEPTION INFO</h2>
+          <p class="text-[13px] uppercase tracking-wider text-cdCream/80">THE RECEPTION WILL TAKE PLACE AT:</p>
+
+          <div class="flex items-center justify-between w-[190px] mx-auto text-[12px] uppercase tracking-wider text-cdCream/75">
+            <span>01:00 PM</span>
+            <span>WEDNESDAY</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-4">
+            <span class="text-[42px] leading-none">27</span>
+            <div class="h-[44px] w-px bg-cdCream/40"></div>
+            <div class="flex flex-col items-start text-left text-[14px] uppercase tracking-wider">
+              <span>JANUARY</span>
+              <span>2027</span>
+            </div>
+          </div>
+
+          <!-- Countdown -->
+          <div class="pt-4 border-t border-cdCream/20">
+            <p class="italic text-lg text-cdCream/80 mb-2">Countdown</p>
+            <div class="flex justify-center gap-4 text-center">
+              <div><span id="cd-days" class="text-2xl">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">days</span></div>
+              <div><span id="cd-hours" class="text-2xl">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">hours</span></div>
+              <div><span id="cd-mins" class="text-2xl">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">min</span></div>
+              <div><span id="cd-secs" class="text-2xl">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">sec</span></div>
+            </div>
+          </div>
+
+          <!-- January 2027 Calendar -->
+          <div class="bg-cdCream text-cdRed rounded-[10px] p-3.5 max-w-[280px] mx-auto">
+            <div class="text-center py-1.5 text-[24px] font-nautigal border-b border-cdRed/25 mb-2">January 2027</div>
+            <div class="grid grid-cols-7 gap-y-1.5 text-[11px] font-sans font-medium">
+              <span class="opacity-60">Mo</span><span class="opacity-60">Tu</span><span class="opacity-60">We</span><span class="opacity-60">Th</span><span class="opacity-60">Fr</span><span class="opacity-60">Sa</span><span class="opacity-60">Su</span>
+              <span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span>
+              <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+              <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+              <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+              <span>25</span><span>26</span>
+              <div class="relative flex items-center justify-center h-6 w-6 mx-auto text-white">
+                <svg viewBox="0 0 24 22" class="absolute inset-0 w-full h-full fill-cdRed"><path d="M12 21C12 21 1.5 13.5 1.5 7.5C1.5 4.46 3.96 2 7 2C8.76 2 10.35 2.81 11.4 4.09L12 4.8L12.6 4.09C13.65 2.81 15.24 2 17 2C20.04 2 22.5 4.46 22.5 7.5C22.5 13.5 12 21 12 21Z"></path></svg>
+                <span class="relative z-10 font-bold text-[10px]">27</span>
+              </div>
+              <span>28</span><span>29</span><span>30</span><span>31</span>
+            </div>
+          </div>
+
+          <!-- Venue & Map -->
+          <div class="pt-4 border-t border-cdCream/20">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-cdCream/75 mb-1">WEDDING RECEPTION VENUE</p>
+            <h4 class="text-[22px] mb-1">Hill Garden Auditorium</h4>
+            <p class="text-[12px] font-sans text-cdCream/80 mb-4">Manjakala, Pathanapuram Road</p>
+            <a href="https://maps.google.com/?q=Hill+Garden+Auditorium+Manjakala" target="_blank" class="inline-block text-[11px] font-sans uppercase tracking-widest font-semibold border border-cdCream text-cdCream px-6 py-2 rounded-full hover:bg-cdCream hover:text-cdRed transition">
+              Get directions
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WEDDING DAY SCHEDULE -->
+    <section class="relative z-10 mx-auto w-[88%] my-12" data-aos="fade-up">
+      <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -right-[14%] -top-[16%] z-20 w-[36%] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
+
+      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-6 py-10 text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
+        <img src="background.webp" alt="" class="pointer-events-none absolute inset-0 size-full object-cover mix-blend-multiply opacity-35">
+
+        <h3 class="relative z-10 text-center text-[20px] uppercase font-bold tracking-[0.05em] mb-10">WEDDING DAY SCHEDULE</h3>
+        
+        <div class="relative z-10 max-w-[280px] mx-auto">
+          <div class="absolute left-1/2 top-2 bottom-2 w-[1px] bg-cdCream/35 -translate-x-1/2"></div>
+
+          <div class="space-y-8 text-[15px]">
+            <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3">
+              <span class="text-right font-medium tracking-wide">11:00 AM</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-cdCream mx-auto relative z-10"></span>
+              <span class="text-left text-cdCream/85">Welcome</span>
+            </div>
+            <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3">
+              <span class="text-right font-medium tracking-wide">11:30 AM</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-cdCream mx-auto relative z-10"></span>
+              <span class="text-left text-cdCream/85">Marriage</span>
+            </div>
+            <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3">
+              <span class="text-right font-medium tracking-wide">01:00 PM</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-cdCream mx-auto relative z-10"></span>
+              <span class="text-left text-cdCream/85">Reception</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GUESTBOOK (Two-way real-time sync with Google Sheet 1GPMoAJVn-o5NIZh-frIVlQc3YSSAiGfQ-0_moWnnp1s) -->
+    <section class="relative z-10 mx-auto w-[88%] p-7 bg-white/60 backdrop-blur-md rounded-[13px] border border-cdRed/15 shadow-sm" data-aos="fade-up">
+      <h3 class="text-[20px] uppercase font-bold text-center text-cdRed tracking-[0.05em] mb-6">GUESTBOOK</h3>
+      
+      <form id="wish-form" class="space-y-4 font-sans">
+        <input type="text" id="guest-name" placeholder="Enter your name*" required class="w-full bg-transparent border border-cdRed/40 py-3 px-4 text-sm focus:outline-none focus:border-cdRed rounded-lg" />
+        <textarea id="guest-wish" rows="3" placeholder="Enter your wishes*" required class="w-full bg-transparent border border-cdRed/40 py-3 px-4 text-sm focus:outline-none focus:border-cdRed rounded-lg"></textarea>
+        <button type="submit" class="w-full py-3 bg-cdRed text-cdCream text-[12px] tracking-[0.15em] uppercase font-semibold hover:bg-[#681A20] transition rounded-full shadow-md cursor-pointer">
+          SEND WISHES
+        </button>
+      </form>
+      
+      <!-- Hidden until wishes exist in your Google Sheet -->
+      <div id="wishes-list" class="hidden space-y-3 max-h-56 overflow-y-auto pt-6 mt-6 border-t border-cdRed/15 pr-1"></div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    lucide.createIcons();
+
+    // ==========================================
+    // 1. YOUTUBE AUDIO PLAYER
+    // ==========================================
+    let ytPlayer;
+    let ytReady = false;
+    let pendingPlay = false;
+    let isPlaying = false;
+    const YT_VIDEO_ID = 'Q4bQo2KSDpw';
+    const musicBtn = document.getElementById('music-toggle');
+    const musicIcon = document.getElementById('music-icon');
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-player', {
+        height: '200',
+        width: '200',
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          playsinline: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: function () {
+            ytReady = true;
+            ytPlayer.setVolume(75);
+            if (pendingPlay) {
+              ytPlayer.playVideo();
+              isPlaying = true;
+              musicIcon.classList.add('animate-spin-slow');
+              pendingPlay = false;
+            }
+          },
+          onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              musicIcon.classList.add('animate-spin-slow');
+            } else if (e.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              musicIcon.classList.remove('animate-spin-slow');
+            } else if (e.data === YT.PlayerState.ENDED) {
+              ytPlayer.playVideo();
+            }
+          }
+        }
+      });
+    }
+
+    function playTrack() {
+      if (ytReady && ytPlayer && ytPlayer.playVideo) {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(75);
+        ytPlayer.playVideo();
+        isPlaying = true;
+        musicIcon.classList.add('animate-spin-slow');
+      } else {
+        pendingPlay = true;
+      }
+    }
+
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      if (!ytReady || !ytPlayer) return;
+      if (isPlaying) {
+        ytPlayer.pauseVideo();
+        musicIcon.classList.remove('animate-spin-slow');
+        isPlaying = false;
+      } else {
+        playTrack();
+      }
+    }
+
+    function startMusicAndScroll(e) {
+      if (e) e.stopPropagation();
+      if (!isPlaying) {
+        playTrack();
+      }
+      document.getElementById('ceremony-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 2. SMART PAGE AUTO-SCROLL ENGINE
+    // ==========================================
+    let autoScrollEnabled = false;
+    let isAutoScrolling = false;
+    let isManualScrolling = false;
+    let scrollAccumulator = 0;
+    let scrollAnimationId = null;
+    let manualScrollTimer = null;
+    const statusPill = document.getElementById('scroll-status');
+
+    function setAutoScrollState(active, showHint = false) {
+      isAutoScrolling = active;
+      if (active) {
+        statusPill.style.opacity = '0';
+      } else if (showHint) {
+        statusPill.textContent = 'Paused to Read • Tap or Scroll to Resume';
+        statusPill.style.opacity = '1';
+      }
+    }
+
+    function autoScrollLoop() {
+      if (autoScrollEnabled && isAutoScrolling && !isManualScrolling) {
+        if ((window.innerHeight + window.scrollY) < document.documentElement.scrollHeight - 2) {
+          scrollAccumulator += 0.65;
+          if (scrollAccumulator >= 1) {
+            const step = Math.floor(scrollAccumulator);
+            window.scrollBy(0, step);
+            scrollAccumulator -= step;
+          }
+        }
+      }
+      scrollAnimationId = requestAnimationFrame(autoScrollLoop);
+    }
+
+    document.querySelector('.app-container').addEventListener('click', function (e) {
+      if (!autoScrollEnabled) return;
+      if (e.target.closest('button, a, input, textarea, .swiper')) return;
+      setAutoScrollState(!isAutoScrolling, isAutoScrolling);
+    });
+
+    document.querySelectorAll('#wish-form input, #wish-form textarea').forEach(el => {
+      el.addEventListener('focus', () => setAutoScrollState(false, false));
+    });
+
+    function handleUserScrollGesture() {
+      if (!autoScrollEnabled) return;
+      isManualScrolling = true;
+      clearTimeout(manualScrollTimer);
+      manualScrollTimer = setTimeout(() => {
+        isManualScrolling = false;
+        setAutoScrollState(true, false);
+      }, 350);
+    }
+
+    window.addEventListener('wheel', handleUserScrollGesture, { passive: true });
+    window.addEventListener('touchmove', handleUserScrollGesture, { passive: true });
+
+    // ==========================================
+    // 3. OPEN COVER GATE
+    // ==========================================
+    function openInvitation() {
+      document.getElementById('cover-gate').classList.add('opened');
+      document.body.classList.remove('locked');
+      musicBtn.classList.remove('hidden');
+
+      setTimeout(() => {
+        AOS.init({ once: true, offset: 40, duration: 800 });
+      }, 300);
+
+      playTrack();
+
+      setTimeout(() => {
+        autoScrollEnabled = true;
+        setAutoScrollState(true, false);
+        if (!scrollAnimationId) {
+          autoScrollLoop();
+        }
+      }, 1200);
+    }
+
+    // ==========================================
+    // 4. AUTO-SCROLLING COVERFLOW GALLERY
+    // ==========================================
+    const gallerySwiper = new Swiper(".wedding-coverflow", {
+      effect: "coverflow",
+      grabCursor: true,
+      centeredSlides: true,
+      slidesPerView: "auto",
+      loop: true,
+      speed: 750,
+      autoplay: {
+        delay: 2400,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      },
+      coverflowEffect: {
+        rotate: 38,
+        stretch: -20,
+        depth: 160,
+        modifier: 1,
+        slideShadows: false
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        type: "fraction"
+      },
+    });
+
+    const galleryEl = document.querySelector('.wedding-coverflow');
+    galleryEl.addEventListener('touchstart', () => gallerySwiper.autoplay.stop(), { passive: true });
+    galleryEl.addEventListener('touchend', () => {
+      setTimeout(() => gallerySwiper.autoplay.start(), 1500);
+    }, { passive: true });
+
+    // ==========================================
+    // 5. COVER HEARTS & COUNTDOWN
+    // ==========================================
+    (function initCoverHearts() {
+      const canvas = document.getElementById('cover-hearts-canvas');
+      const ctx = canvas.getContext('2d');
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const hearts = Array.from({ length: 18 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 6 + 5,
+        speedY: Math.random() * 0.4 + 0.2,
+        drift: Math.random() * 0.4 - 0.2,
+        opacity: Math.random() * 0.25 + 0.08,
+        light: Math.random() > 0.5
+      }));
+
+      function drawHeart(x, y, s, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.3);
+        ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.6, s * 0.4, 0, s * 1.4);
+        ctx.bezierCurveTo(s * 1.6, s * 0.4, s, -s * 0.5, 0, s * 0.3);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animate() {
+        if (document.getElementById('cover-gate').classList.contains('opened')) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hearts.forEach(h => {
+          drawHeart(h.x, h.y, h.size, h.light ? '#F5E6D3' : '#9E2A36', h.opacity);
+          h.y -= h.speedY;
+          h.x += h.drift;
+          if (h.y < -20) {
+            h.y = canvas.height + 20;
+            h.x = Math.random() * canvas.width;
+          }
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    const weddingDate = new Date("Jan 27, 2027 11:30:00").getTime();
+    setInterval(() => {
+      const diff = weddingDate - new Date().getTime();
+      if (diff > 0) {
+        document.getElementById("cd-days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("cd-hours").innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+        document.getElementById("cd-mins").innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+        document.getElementById("cd-secs").innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+    }, 1000);
+
+    // ==========================================
+    // 6. REAL-TIME GOOGLE SHEET GUESTBOOK SYNC
+    //    Target Sheet: 1GPMoAJVn-o5NIZh-frIVlQc3YSSAiGfQ-0_moWnnp1s
+    // ==========================================
+    const SHEET_API_URL = 'PASTE_YOUR_REAL_DEPLOYED_EXEC_URL_HERE';
+    const FALLBACK_STORAGE_KEY = 'jerry_jefi_guestbook_wishes';
+    const wishesListEl = document.getElementById('wishes-list');
+    let lastRenderedHash = '';
+
+    function isSheetConfigured() {
+      return SHEET_API_URL &&
+             SHEET_API_URL.startsWith('https://script.google.com/') &&
+             !SHEET_API_URL.includes('PASTE_YOUR') &&
+             !SHEET_API_URL.includes('YOUR_ACTUAL_FULL_ID');
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderAllWishes(wishes) {
+      const currentHash = JSON.stringify(wishes);
+      if (currentHash === lastRenderedHash) return;
+      lastRenderedHash = currentHash;
+
+      if (!wishes || wishes.length === 0) {
+        wishesListEl.innerHTML = '';
+        wishesListEl.classList.add('hidden');
+        return;
+      }
+
+      wishesListEl.classList.remove('hidden');
+      wishesListEl.innerHTML = wishes.map(item => `
+        <div class="bg-white/75 p-4 rounded-lg border border-cdRed/15 wish-enter">
+          <div class="flex justify-between items-center mb-1">
+            <h4 class="font-bold text-sm text-cdRed font-sans">${escapeHTML(item.name)}</h4>
+            <span class="text-[10px] font-sans text-cdRed/60">${escapeHTML(item.date)}</span>
+          </div>
+          <p class="text-xs text-cdRed/90 leading-relaxed font-sans">${escapeHTML(item.wish)}</p>
+        </div>
+      `).join('');
+    }
+
+    async function fetchWishesFromSheet() {
+      if (!isSheetConfigured()) {
+        try {
+          const localWishes = JSON.parse(localStorage.getItem(FALLBACK_STORAGE_KEY) || '[]');
+          renderAllWishes(localWishes);
+        } catch (e) {}
+        return;
+      }
+
+      try {
+        const res = await fetch(SHEET_API_URL + '?t=' + Date.now());
+        const wishes = await res.json();
+        renderAllWishes(wishes);
+      } catch (err) {
+        console.warn('Could not sync wishes from Google Sheet:', err);
+      }
+    }
+
+    // Load immediately and poll every 4 seconds so edits/deletes in your Sheet appear live
+    fetchWishesFromSheet();
+    setInterval(fetchWishesFromSheet, 4000);
+
+    document.getElementById('wish-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('guest-name');
+      const wishInput = document.getElementById('guest-wish');
+      const submitBtn = this.querySelector('button[type="submit"]');
+
+      const name = nameInput.value.trim();
+      const wish = wishInput.value.trim();
+      if (!name || !wish) return;
+
+      const date = new Date().toLocaleDateString('en-US');
+      const newEntry = { name, wish, date };
+
+      // 1. Update UI immediately
+      const currentList = lastRenderedHash ? JSON.parse(lastRenderedHash) : [];
+      const updatedList = [newEntry, ...currentList];
+      renderAllWishes(updatedList);
+      wishesListEl.scrollTop = 0;
+
+      // 2. Save to Google Sheet via URLSearchParams
+      if (!isSheetConfigured()) {
+        try {
+          localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(updatedList));
+        } catch (err) {}
+        this.reset();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SENDING...';
+      try {
+        const formBody = new URLSearchParams();
+        formBody.append('name', newEntry.name);
+        formBody.append('wish', newEntry.wish);
+        formBody.append('date', newEntry.date);
+
+        await fetch(SHEET_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formBody
+        });
+        setTimeout(fetchWishesFromSheet, 1500);
+      } catch (err) {
+        console.warn('Error saving wish to Google Sheet:', err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'SEND WISHES';
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>

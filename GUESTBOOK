@@ -1,0 +1,49 @@
+//Excel script update 
+
+const SHEET_ID = '1GPMoAJVn-o5NIZh-frIVlQc3YSSAiGfQ-0_moWnnp1s';
+
+function doGet() {
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+  const rows = sheet.getDataRange().getValues();
+  const wishes = [];
+
+  for (let i = rows.length - 1; i >= 1; i--) {
+    const name = String(rows[i][0] || '').trim();
+    const wish = String(rows[i][1] || '').trim();
+    const date = String(rows[i][2] || '').trim();
+    if (name && wish) {
+      wishes.push({ name, wish, date });
+    }
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify(wishes))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+  let name = '';
+  let wish = '';
+  let date = '';
+
+  // Support both URL-encoded form data (e.parameter) and raw JSON
+  if (e && e.parameter && e.parameter.name) {
+    name = e.parameter.name;
+    wish = e.parameter.wish;
+    date = e.parameter.date;
+  } else if (e && e.postData && e.postData.contents) {
+    const data = JSON.parse(e.postData.contents);
+    name = data.name;
+    wish = data.wish;
+    date = data.date;
+  }
+
+  if (name && wish) {
+    sheet.appendRow([name, wish, date]);
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}

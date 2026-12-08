@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Jerry & Jefi — Wedding Invitation </title>
+  <title>Jerry & Jefi — Wedding Invitation</title>
   <link rel="icon" href="data:,">
 
   <!-- Social Share Preview Card (WhatsApp, iMessage, Facebook, Instagram) -->
@@ -215,6 +215,11 @@
       z-index: 10;
     }
 
+    /* Bold Ampersand Between Hero Names */
+    .bold-ampersand {
+      -webkit-text-stroke: 1px rgba(81, 20, 25, 0.35);
+    }
+
     .swiper-pagination-fraction { color: #511419; font-weight: 600; font-size: 14px; }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .animate-spin-slow { animation: spinSlow 6s linear infinite; }
@@ -253,7 +258,7 @@
 
         <!-- Couple Short Names -->
         <h1 class="font-viaoda text-[40px] leading-none text-cdRed">Jerry</h1>
-        <span class="text-[18px] text-cdRed/80 my-1">&amp;</span>
+        <span class="text-[18px] font-bold text-cdRed my-1">&amp;</span>
         <h1 class="font-viaoda text-[40px] leading-none text-cdRed">Jefi</h1>
 
         <!-- Divider with Flourish -->
@@ -310,10 +315,10 @@
         <img src="envelope-cover.webp" class="envelope-cover" alt="" />
       </div>
 
-      <!-- Couple Short Names -->
-      <div class="relative z-10 mt-14 flex flex-col items-center gap-4">
+      <!-- Couple Short Names with Clean Spacing Around Bold '&' -->
+      <div class="relative z-10 mt-14 flex flex-col items-center gap-2">
         <p class="font-viaoda text-[44px] leading-none text-cdRed">Jerry</p>
-        <span aria-hidden="true" class="pointer-events-none absolute top-[45%] -translate-y-1/2 font-nautigal text-[96px] leading-none text-cdRed/15">&amp;</span>
+        <span aria-hidden="true" class="bold-ampersand font-nautigal font-bold text-[52px] leading-none text-cdRed/80 my-1">&amp;</span>
         <p class="font-viaoda text-[44px] leading-none text-cdRed">Jefi</p>
       </div>
     </header>
@@ -352,11 +357,11 @@
           <!-- Full Names -->
           <div class="flex flex-col items-center gap-2 my-2">
             <h3 class="font-viaoda text-[42px] leading-tight text-cdCream">Jerin T Baby</h3>
-            <span class="font-madi text-[34px] text-cdCream/80">&amp;</span>
+            <span class="font-madi font-bold text-[36px] text-cdCream/90">&amp;</span>
             <h3 class="font-viaoda text-[42px] leading-tight text-cdCream">Jefi Joy</h3>
           </div>
 
-          <!-- Church Ceremony Date & Time -->
+          <!-- Church Ceremony Date, Time & Location Link -->
           <div class="flex flex-col items-center gap-3 pt-2">
             <p class="text-[15px] leading-snug text-cdCream/85">
               WEDDING CEREMONY AT<br/>
@@ -374,18 +379,21 @@
                 <span>2027</span>
               </div>
             </div>
+            <a href="https://maps.app.goo.gl/wJrXRhYE7ZARFrbe9" target="_blank" rel="noopener" class="mt-2 inline-block text-[11px] font-sans uppercase tracking-widest font-semibold border border-cdCream text-cdCream px-6 py-2 rounded-full hover:bg-cdCream hover:text-cdRed transition">
+              Get directions
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 3D COVERFLOW PHOTO GALLERY -->
+    <!-- 3. 3D COVERFLOW PHOTO GALLERY WITH TRANSPARENT NAVIGATION ARROWS -->
     <section class="relative z-10 py-6" data-aos="fade-up">
       <img src="castle-background.webp" alt="" class="pointer-events-none absolute -top-[8%] left-1/2 -translate-x-1/2 w-[150%] max-w-none opacity-[0.1] mix-blend-multiply">
       
       <h2 class="text-[20px] font-bold uppercase tracking-[0.05em] text-center text-cdRed mb-6">PHOTO GALLERY</h2>
       
-      <div class="swiper wedding-coverflow w-full py-4">
+      <div class="relative swiper wedding-coverflow w-full py-4">
         <div class="swiper-wrapper flex items-center">
           <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/ecea39f444a73e23fd954fe352773eb4b8aee4ef2456ac19fb2509ddb8d86036.webp" class="w-full h-full object-cover rounded-xl" /></div>
           <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/04a8649ceee2eff332103538e1ac6b36728133acea44620459cff461f1cc47dc.webp" class="w-full h-full object-cover rounded-xl" /></div>
@@ -393,33 +401,48 @@
           <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/93361e2e48d6da5a00639fc4b690f1ecdf73283ccad851e9195d245102b0a4ea.webp" class="w-full h-full object-cover rounded-xl" /></div>
           <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/93f7b08399279d6a858cab89086a5653e4f396acc5161de76b3f11c8027e4bce.webp" class="w-full h-full object-cover rounded-xl" /></div>
         </div>
+
+        <!-- Transparent Glass Prev / Next Arrows -->
+        <button type="button" aria-label="Previous Photo" class="gallery-prev absolute left-3 top-[45%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/30 hover:bg-white/60 active:scale-95 backdrop-blur-md border border-cdRed/25 text-cdRed flex items-center justify-center shadow-md transition cursor-pointer">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button type="button" aria-label="Next Photo" class="gallery-next absolute right-3 top-[45%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/30 hover:bg-white/60 active:scale-95 backdrop-blur-md border border-cdRed/25 text-cdRed flex items-center justify-center shadow-md transition cursor-pointer">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+
         <div class="swiper-pagination !relative !mt-6"></div>
       </div>
     </section>
 
-    <!-- 4. RECEPTION INFO & CALENDAR -->
+    <!-- 4. RECEPTION INFO, CALENDAR & SIDE-BY-SIDE VENUES -->
     <section class="relative z-10 mx-auto w-[88%] my-12" data-aos="fade-up">
       <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -left-[15%] -top-[12%] z-20 w-[34%] scale-x-[-1] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
 
-      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-6 py-10 text-center text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
+      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-5 py-10 text-center text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
         <img src="background.webp" alt="" class="pointer-events-none absolute inset-0 size-full object-cover mix-blend-multiply opacity-35">
 
         <div class="relative z-10 space-y-6">
-          <h2 class="text-[20px] font-bold uppercase tracking-[0.05em]">RECEPTION INFO</h2>
-          <p class="text-[13px] uppercase tracking-wider text-cdCream/80">THE RECEPTION WILL TAKE PLACE AT:</p>
+          <!-- Date & Time -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between w-[190px] mx-auto text-[12px] uppercase tracking-wider text-cdCream/75">
+              <span>01:00 PM</span>
+              <span>WEDNESDAY</span>
+            </div>
 
-          <div class="flex items-center justify-between w-[190px] mx-auto text-[12px] uppercase tracking-wider text-cdCream/75">
-            <span>01:00 PM</span>
-            <span>WEDNESDAY</span>
+            <div class="flex items-center justify-center gap-4">
+              <span class="text-[42px] leading-none">27</span>
+              <div class="h-[44px] w-px bg-cdCream/40"></div>
+              <div class="flex flex-col items-start text-left text-[14px] uppercase tracking-wider">
+                <span>JANUARY</span>
+                <span>2027</span>
+              </div>
+            </div>
           </div>
 
-          <div class="flex items-center justify-center gap-4">
-            <span class="text-[42px] leading-none">27</span>
-            <div class="h-[44px] w-px bg-cdCream/40"></div>
-            <div class="flex flex-col items-start text-left text-[14px] uppercase tracking-wider">
-              <span>JANUARY</span>
-              <span>2027</span>
-            </div>
+          <!-- RECEPTION INFO -->
+          <div class="space-y-2 pt-1">
+            <h2 class="text-[20px] font-bold uppercase tracking-[0.05em]">RECEPTION INFO</h2>
+            <p class="text-[13px] uppercase tracking-wider text-cdCream/80">THE RECEPTION WILL TAKE PLACE AT:</p>
           </div>
 
           <!-- Countdown -->
@@ -451,14 +474,40 @@
             </div>
           </div>
 
-          <!-- Venue & Map -->
-          <div class="pt-4 border-t border-cdCream/20">
-            <p class="text-[11px] font-bold uppercase tracking-widest text-cdCream/75 mb-1">WEDDING RECEPTION VENUE</p>
-            <h4 class="text-[22px] mb-1">Hill Garden Auditorium</h4>
-            <p class="text-[12px] font-sans text-cdCream/80 mb-4">Manjakala, Pathanapuram Road</p>
-            <a href="https://maps.google.com/?q=Hill+Garden+Auditorium+Manjakala" target="_blank" class="inline-block text-[11px] font-sans uppercase tracking-widest font-semibold border border-cdCream text-cdCream px-6 py-2 rounded-full hover:bg-cdCream hover:text-cdRed transition">
-              Get directions
-            </a>
+          <!-- Two-Column Side-by-Side Venues (Church & Auditorium) -->
+          <div class="pt-5 border-t border-cdCream/20">
+            <h3 class="text-[14px] font-bold uppercase tracking-[0.12em] text-cdCream/90 mb-5">LOCATIONS</h3>
+
+            <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-x-3 text-center">
+              <!-- Left Column: Church -->
+              <div class="flex flex-col items-center justify-between">
+                <div>
+                  <p class="text-[9px] font-sans font-semibold uppercase tracking-widest text-cdCream/70 mb-1">WEDDING CEREMONY</p>
+                  <h4 class="text-[17px] leading-snug font-semibold mb-1">Trinity Marthoma Church</h4>
+                  <p class="text-[10px] font-sans text-cdCream/80 leading-relaxed mb-3">Manjakala, Kunnicode</p>
+                </div>
+                <a href="https://maps.app.goo.gl/wJrXRhYE7ZARFrbe9" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 text-[9px] font-sans uppercase tracking-wider font-semibold border border-cdCream text-cdCream px-3.5 py-2 rounded-full hover:bg-cdCream hover:text-cdRed transition">
+                  <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
+                  <span>Church</span>
+                </a>
+              </div>
+
+              <!-- Vertical Divider -->
+              <div class="w-px bg-cdCream/25 self-stretch my-1"></div>
+
+              <!-- Right Column: Auditorium -->
+              <div class="flex flex-col items-center justify-between">
+                <div>
+                  <p class="text-[9px] font-sans font-semibold uppercase tracking-widest text-cdCream/70 mb-1">WEDDING RECEPTION</p>
+                  <h4 class="text-[17px] leading-snug font-semibold mb-1">Hill Garden Auditorium</h4>
+                  <p class="text-[10px] font-sans text-cdCream/80 leading-relaxed mb-3">Manjakala, Pathanapuram Rd</p>
+                </div>
+                <a href="https://maps.google.com/?q=Hill+Garden+Auditorium+Manjakala" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 text-[9px] font-sans uppercase tracking-wider font-semibold border border-cdCream text-cdCream px-3.5 py-2 rounded-full hover:bg-cdCream hover:text-cdRed transition">
+                  <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
+                  <span>Auditorium</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -683,8 +732,9 @@
     }
 
     // ==========================================
-    // 4. AUTO-SCROLLING COVERFLOW GALLERY
+    // 4. AUTO-SCROLLING COVERFLOW GALLERY + ARROWS
     // ==========================================
+    let galleryResumeTimer = null;
     const gallerySwiper = new Swiper(".wedding-coverflow", {
       effect: "coverflow",
       grabCursor: true,
@@ -696,6 +746,10 @@
         delay: 2400,
         disableOnInteraction: false,
         pauseOnMouseEnter: true,
+      },
+      navigation: {
+        nextEl: ".gallery-next",
+        prevEl: ".gallery-prev",
       },
       coverflowEffect: {
         rotate: 38,
@@ -711,10 +765,22 @@
     });
 
     const galleryEl = document.querySelector('.wedding-coverflow');
+    function pauseGalleryTemporarily(delay = 2500) {
+      gallerySwiper.autoplay.stop();
+      clearTimeout(galleryResumeTimer);
+      galleryResumeTimer = setTimeout(() => {
+        gallerySwiper.autoplay.start();
+      }, delay);
+    }
+
     galleryEl.addEventListener('touchstart', () => gallerySwiper.autoplay.stop(), { passive: true });
-    galleryEl.addEventListener('touchend', () => {
-      setTimeout(() => gallerySwiper.autoplay.start(), 1500);
-    }, { passive: true });
+    galleryEl.addEventListener('touchend', () => pauseGalleryTemporarily(1800), { passive: true });
+    document.querySelectorAll('.gallery-prev, .gallery-next').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pauseGalleryTemporarily(3000);
+      });
+    });
 
     // ==========================================
     // 5. COVER HEARTS & COUNTDOWN

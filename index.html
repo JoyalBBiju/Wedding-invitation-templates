@@ -21,10 +21,10 @@
   <meta name="twitter:description" content="We invite you to the wedding of Jerry &amp; Jefi | Wednesday, January 27, 2027 | Hill Garden Auditorium Manjakala" />
   <meta name="twitter:image" content="https://YOUR-LIVE-DOMAIN.com/og-preview.png" />
 
-  <!-- ChungDoi Typography Stack -->
+  <!-- ChungDoi Typography Stack + Cinzel Luxury Lining Numerals -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Viaoda+Libre&family=The+Nautigal:wght@400;700&family=Ms+Madi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Viaoda+Libre&family=The+Nautigal:wght@400;700&family=Ms+Madi&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -48,6 +48,7 @@
             nautigal: ['"The Nautigal"', 'cursive'],
             viaoda: ['"Viaoda Libre"', 'cursive'],
             madi: ['"Ms Madi"', 'cursive'],
+            num: ['"Cinzel"', 'serif'],
           }
         }
       }
@@ -220,7 +221,13 @@
       -webkit-text-stroke: 1px rgba(81, 20, 25, 0.35);
     }
 
-    .swiper-pagination-fraction { color: #511419; font-weight: 600; font-size: 14px; }
+    .swiper-pagination-fraction {
+      color: #511419;
+      font-family: "Cinzel", serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .animate-spin-slow { animation: spinSlow 6s linear infinite; }
     @keyframes drFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -269,7 +276,7 @@
         </div>
 
         <!-- Date & Cordially Invites -->
-        <p class="text-[16px] text-cdRed tracking-wide mb-3">January 27, 2027</p>
+        <p class="text-[16px] text-cdRed tracking-wide mb-3">January <span class="font-num font-medium">27</span>, <span class="font-num font-medium">2027</span></p>
         <p class="text-[15px] text-cdRed/85 mb-6">Cordially Invites</p>
 
         <!-- Open Button -->
@@ -333,18 +340,20 @@
         <div class="relative z-10 flex flex-col items-center gap-6">
           <h2 class="text-[20px] font-bold uppercase tracking-[0.05em]">CEREMONY INFO</h2>
 
-          <!-- Families Grid -->
+          <!-- Families Grid with S/o & D/o -->
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-x-4 text-center w-full">
             <div>
+              <p class="text-[10px] font-sans font-semibold tracking-[0.18em] text-cdCream/85 mb-1">S/o</p>
               <p class="text-[12px] text-cdCream/70 italic mb-1">Mr. &amp; Mrs.</p>
               <p class="text-[11px] font-bold uppercase tracking-wide">Baby Kutty V.T</p>
               <p class="text-[11px] font-bold uppercase tracking-wide">Susamma Baby</p>
               <p class="text-[9px] text-cdCream/75 mt-2 font-sans leading-relaxed">Vallamthitta Kripalayam<br/>Manjakala P.O, Kunnicode</p>
             </div>
-            <div class="h-[65px] w-[1px] bg-cdCream/35"></div>
+            <div class="h-[80px] w-[1px] bg-cdCream/35"></div>
             <div>
+              <p class="text-[10px] font-sans font-semibold tracking-[0.18em] text-cdCream/85 mb-1">D/o</p>
               <p class="text-[12px] text-cdCream/70 italic mb-1">Mr. &amp; Mrs.</p>
-              <p class="text-[11px] font-bold uppercase tracking-wide">G. Joy</p>
+              <p class="text-[11px] font-bold uppercase tracking-wide">P. Joy</p>
               <p class="text-[11px] font-bold uppercase tracking-wide">Susamma Joy</p>
               <p class="text-[9px] text-cdCream/75 mt-2 font-sans leading-relaxed">Pookuzhivila Veedu<br/>Podiyattuvila P.O, Valakom</p>
             </div>
@@ -367,21 +376,19 @@
               WEDDING CEREMONY AT<br/>
               <span class="font-semibold text-cdCream">Trinity Marthoma Church, Manjakala</span>
             </p>
-            <div class="flex items-center justify-between w-[190px] text-[12px] uppercase tracking-wider text-cdCream/75 mt-1">
-              <span>AT 11:30 AM</span>
+            <div class="flex items-center justify-between w-[205px] text-[11px] uppercase tracking-wider text-cdCream/80 mt-1">
+              <span>AT <span class="font-num font-medium">11:30</span> AM</span>
               <span>WEDNESDAY</span>
             </div>
             <div class="flex items-center justify-center gap-4">
-              <span class="text-[42px] leading-none">27</span>
+              <span class="font-num text-[38px] font-medium leading-none tracking-wide">27</span>
               <div class="h-[44px] w-px bg-cdCream/40"></div>
-              <div class="flex flex-col items-start text-left text-[14px] uppercase tracking-wider">
+              <div class="flex flex-col items-start text-left text-[13px] uppercase tracking-wider">
                 <span>JANUARY</span>
-                <span>2027</span>
+                <span class="font-num font-medium tracking-widest">2027</span>
               </div>
             </div>
-            <a href="https://maps.app.goo.gl/wJrXRhYE7ZARFrbe9" target="_blank" rel="noopener" class="mt-2 inline-block text-[11px] font-sans uppercase tracking-widest font-semibold border border-cdCream text-cdCream px-6 py-2 rounded-full hover:bg-cdCream hover:text-cdRed transition">
-              Get directions
-            </a>
+            
           </div>
         </div>
       </div>
@@ -414,7 +421,7 @@
       </div>
     </section>
 
-    <!-- 4. RECEPTION INFO, CALENDAR & SIDE-BY-SIDE VENUES -->
+    <!-- 4. COUNTDOWN, RECEPTION INFO, CALENDAR & SIDE-BY-SIDE VENUES -->
     <section class="relative z-10 mx-auto w-[88%] my-12" data-aos="fade-up">
       <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -left-[15%] -top-[12%] z-20 w-[34%] scale-x-[-1] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
 
@@ -422,45 +429,45 @@
         <img src="background.webp" alt="" class="pointer-events-none absolute inset-0 size-full object-cover mix-blend-multiply opacity-35">
 
         <div class="relative z-10 space-y-6">
-          <!-- Date & Time -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between w-[190px] mx-auto text-[12px] uppercase tracking-wider text-cdCream/75">
-              <span>01:00 PM</span>
-              <span>WEDNESDAY</span>
-            </div>
-
-            <div class="flex items-center justify-center gap-4">
-              <span class="text-[42px] leading-none">27</span>
-              <div class="h-[44px] w-px bg-cdCream/40"></div>
-              <div class="flex flex-col items-start text-left text-[14px] uppercase tracking-wider">
-                <span>JANUARY</span>
-                <span>2027</span>
-              </div>
+          <!-- Countdown -->
+          <div>
+            <p class="italic text-lg text-cdCream/80 mb-2">Countdown</p>
+            <div class="flex justify-center gap-4 text-center">
+              <div><span id="cd-days" class="font-num text-2xl font-medium">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">days</span></div>
+              <div><span id="cd-hours" class="font-num text-2xl font-medium">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">hours</span></div>
+              <div><span id="cd-mins" class="font-num text-2xl font-medium">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">min</span></div>
+              <div><span id="cd-secs" class="font-num text-2xl font-medium">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">sec</span></div>
             </div>
           </div>
 
           <!-- RECEPTION INFO -->
-          <div class="space-y-2 pt-1">
+          <div class="space-y-2 pt-4 border-t border-cdCream/20">
             <h2 class="text-[20px] font-bold uppercase tracking-[0.05em]">RECEPTION INFO</h2>
             <p class="text-[13px] uppercase tracking-wider text-cdCream/80">THE RECEPTION WILL TAKE PLACE AT:</p>
           </div>
 
-          <!-- Countdown -->
-          <div class="pt-4 border-t border-cdCream/20">
-            <p class="italic text-lg text-cdCream/80 mb-2">Countdown</p>
-            <div class="flex justify-center gap-4 text-center">
-              <div><span id="cd-days" class="text-2xl">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">days</span></div>
-              <div><span id="cd-hours" class="text-2xl">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">hours</span></div>
-              <div><span id="cd-mins" class="text-2xl">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">min</span></div>
-              <div><span id="cd-secs" class="text-2xl">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">sec</span></div>
+          <!-- Date & Time -->
+          <div class="space-y-2 pt-3 border-t border-cdCream/20">
+            <div class="flex items-center justify-between w-[205px] mx-auto text-[11px] uppercase tracking-wider text-cdCream/80">
+              <span><span class="font-num font-medium">01:00</span> PM</span>
+              <span>WEDNESDAY</span>
+            </div>
+
+            <div class="flex items-center justify-center gap-4">
+              <span class="font-num text-[38px] font-medium leading-none tracking-wide">27</span>
+              <div class="h-[44px] w-px bg-cdCream/40"></div>
+              <div class="flex flex-col items-start text-left text-[13px] uppercase tracking-wider">
+                <span>JANUARY</span>
+                <span class="font-num font-medium tracking-widest">2027</span>
+              </div>
             </div>
           </div>
 
           <!-- January 2027 Calendar -->
           <div class="bg-cdCream text-cdRed rounded-[10px] p-3.5 max-w-[280px] mx-auto">
-            <div class="text-center py-1.5 text-[24px] font-nautigal border-b border-cdRed/25 mb-2">January 2027</div>
-            <div class="grid grid-cols-7 gap-y-1.5 text-[11px] font-sans font-medium">
-              <span class="opacity-60">Mo</span><span class="opacity-60">Tu</span><span class="opacity-60">We</span><span class="opacity-60">Th</span><span class="opacity-60">Fr</span><span class="opacity-60">Sa</span><span class="opacity-60">Su</span>
+            <div class="text-center py-1.5 text-[24px] font-nautigal border-b border-cdRed/25 mb-2">January <span class="font-num text-[17px] font-semibold tracking-wider">2027</span></div>
+            <div class="grid grid-cols-7 gap-y-1.5 text-[11px] font-num font-medium">
+              <span class="font-sans opacity-60">Mo</span><span class="font-sans opacity-60">Tu</span><span class="font-sans opacity-60">We</span><span class="font-sans opacity-60">Th</span><span class="font-sans opacity-60">Fr</span><span class="font-sans opacity-60">Sa</span><span class="font-sans opacity-60">Su</span>
               <span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span>
               <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
               <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
@@ -468,7 +475,7 @@
               <span>25</span><span>26</span>
               <div class="relative flex items-center justify-center h-6 w-6 mx-auto text-white">
                 <svg viewBox="0 0 24 22" class="absolute inset-0 w-full h-full fill-cdRed"><path d="M12 21C12 21 1.5 13.5 1.5 7.5C1.5 4.46 3.96 2 7 2C8.76 2 10.35 2.81 11.4 4.09L12 4.8L12.6 4.09C13.65 2.81 15.24 2 17 2C20.04 2 22.5 4.46 22.5 7.5C22.5 13.5 12 21 12 21Z"></path></svg>
-                <span class="relative z-10 font-bold text-[10px]">27</span>
+                <span class="relative z-10 font-num font-bold text-[10px]">27</span>
               </div>
               <span>28</span><span>29</span><span>30</span><span>31</span>
             </div>
@@ -522,22 +529,22 @@
 
         <h3 class="relative z-10 text-center text-[20px] uppercase font-bold tracking-[0.05em] mb-10">WEDDING DAY SCHEDULE</h3>
         
-        <div class="relative z-10 max-w-[280px] mx-auto">
+        <div class="relative z-10 max-w-[290px] mx-auto">
           <div class="absolute left-1/2 top-2 bottom-2 w-[1px] bg-cdCream/35 -translate-x-1/2"></div>
 
           <div class="space-y-8 text-[15px]">
             <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3">
-              <span class="text-right font-medium tracking-wide">11:00 AM</span>
+              <span class="text-right font-num text-[13px] font-medium tracking-wider">11:00 AM</span>
               <span class="w-2.5 h-2.5 rounded-full bg-cdCream mx-auto relative z-10"></span>
               <span class="text-left text-cdCream/85">Welcome</span>
             </div>
             <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3">
-              <span class="text-right font-medium tracking-wide">11:30 AM</span>
+              <span class="text-right font-num text-[13px] font-medium tracking-wider">11:30 AM</span>
               <span class="w-2.5 h-2.5 rounded-full bg-cdCream mx-auto relative z-10"></span>
               <span class="text-left text-cdCream/85">Marriage</span>
             </div>
             <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3">
-              <span class="text-right font-medium tracking-wide">01:00 PM</span>
+              <span class="text-right font-num text-[13px] font-medium tracking-wider">01:00 PM</span>
               <span class="w-2.5 h-2.5 rounded-full bg-cdCream mx-auto relative z-10"></span>
               <span class="text-left text-cdCream/85">Reception</span>
             </div>
@@ -546,7 +553,7 @@
       </div>
     </section>
 
-    <!-- 6. GUESTBOOK (Two-way real-time sync with Google Sheet 1GPMoAJVn-o5NIZh-frIVlQc3YSSAiGfQ-0_moWnnp1s) -->
+    <!-- 6. GUESTBOOK (Global Cloud Sync via JSONBin.io) -->
     <section class="relative z-10 mx-auto w-[88%] p-7 bg-white/60 backdrop-blur-md rounded-[13px] border border-cdRed/15 shadow-sm" data-aos="fade-up">
       <h3 class="text-[20px] uppercase font-bold text-center text-cdRed tracking-[0.05em] mb-6">GUESTBOOK</h3>
       
@@ -558,7 +565,6 @@
         </button>
       </form>
       
-      <!-- Hidden until wishes exist in your Google Sheet -->
       <div id="wishes-list" class="hidden space-y-3 max-h-56 overflow-y-auto pt-6 mt-6 border-t border-cdRed/15 pr-1"></div>
     </section>
   </div>
@@ -835,32 +841,32 @@
       animate();
     })();
 
-    const weddingDate = new Date("Jan 27, 2027 11:30:00").getTime();
-    setInterval(() => {
-      const diff = weddingDate - new Date().getTime();
+    const weddingDate = new Date("2027-01-27T11:30:00+05:30").getTime();
+    function updateCountdown() {
+      const diff = weddingDate - Date.now();
       if (diff > 0) {
         document.getElementById("cd-days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
         document.getElementById("cd-hours").innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
         document.getElementById("cd-mins").innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
         document.getElementById("cd-secs").innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      } else {
+        document.getElementById("cd-days").innerText = "00";
+        document.getElementById("cd-hours").innerText = "00";
+        document.getElementById("cd-mins").innerText = "00";
+        document.getElementById("cd-secs").innerText = "00";
       }
-    }, 1000);
-
-    // ==========================================
-    // 6. REAL-TIME GOOGLE SHEET GUESTBOOK SYNC
-    //    Target Sheet: 1GPMoAJVn-o5NIZh-frIVlQc3YSSAiGfQ-0_moWnnp1s
-    // ==========================================
-    const SHEET_API_URL = 'PASTE_YOUR_REAL_DEPLOYED_EXEC_URL_HERE';
-    const FALLBACK_STORAGE_KEY = 'jerry_jefi_guestbook_wishes';
-    const wishesListEl = document.getElementById('wishes-list');
-    let lastRenderedHash = '';
-
-    function isSheetConfigured() {
-      return SHEET_API_URL &&
-             SHEET_API_URL.startsWith('https://script.google.com/') &&
-             !SHEET_API_URL.includes('PASTE_YOUR') &&
-             !SHEET_API_URL.includes('YOUR_ACTUAL_FULL_ID');
     }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ==========================================
+    // 6. GLOBAL GUESTBOOK (JSONBIN.IO — ZERO SERVER)
+    // ==========================================
+    const JSONBIN_BIN_ID = '6b1d7f4875de94618d55de55';
+    const JSONBIN_API_KEY = '$2a$10$lYV.DZCo5namvqI2bmAs4es./dlTDOKwWn3nXcofS6J.f5ukabPCiE';
+    const BIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+    const wishesListEl = document.getElementById('wishes-list');
+    let globalWishes = [];
 
     function escapeHTML(str) {
       const div = document.createElement('div');
@@ -869,10 +875,6 @@
     }
 
     function renderAllWishes(wishes) {
-      const currentHash = JSON.stringify(wishes);
-      if (currentHash === lastRenderedHash) return;
-      lastRenderedHash = currentHash;
-
       if (!wishes || wishes.length === 0) {
         wishesListEl.innerHTML = '';
         wishesListEl.classList.add('hidden');
@@ -884,37 +886,38 @@
         <div class="bg-white/75 p-4 rounded-lg border border-cdRed/15 wish-enter">
           <div class="flex justify-between items-center mb-1">
             <h4 class="font-bold text-sm text-cdRed font-sans">${escapeHTML(item.name)}</h4>
-            <span class="text-[10px] font-sans text-cdRed/60">${escapeHTML(item.date)}</span>
+            <span class="text-[10px] font-num text-cdRed/60">${escapeHTML(item.date)}</span>
           </div>
           <p class="text-xs text-cdRed/90 leading-relaxed font-sans">${escapeHTML(item.wish)}</p>
         </div>
       `).join('');
     }
 
-    async function fetchWishesFromSheet() {
-      if (!isSheetConfigured()) {
-        try {
-          const localWishes = JSON.parse(localStorage.getItem(FALLBACK_STORAGE_KEY) || '[]');
-          renderAllWishes(localWishes);
-        } catch (e) {}
-        return;
-      }
-
+    async function fetchGlobalWishes() {
+      if (!JSONBIN_API_KEY || JSONBIN_API_KEY.includes('PASTE_YOUR')) return;
       try {
-        const res = await fetch(SHEET_API_URL + '?t=' + Date.now());
-        const wishes = await res.json();
-        renderAllWishes(wishes);
+        const res = await fetch(`${BIN_URL}/latest`, {
+          headers: { 'X-Master-Key': JSONBIN_API_KEY }
+        });
+        const data = await res.json();
+        globalWishes = Array.isArray(data.record) ? data.record : [];
+        renderAllWishes(globalWishes);
       } catch (err) {
-        console.warn('Could not sync wishes from Google Sheet:', err);
+        console.warn('Error loading wishes:', err);
       }
     }
 
-    // Load immediately and poll every 4 seconds so edits/deletes in your Sheet appear live
-    fetchWishesFromSheet();
-    setInterval(fetchWishesFromSheet, 4000);
+    // Load immediately & refresh every 5 seconds for all visitors worldwide
+    fetchGlobalWishes();
+    setInterval(fetchGlobalWishes, 5000);
 
     document.getElementById('wish-form').addEventListener('submit', async function(e) {
       e.preventDefault();
+      if (!JSONBIN_API_KEY || JSONBIN_API_KEY.includes('PASTE_YOUR')) {
+        alert('Please paste your JSONBin API Key first.');
+        return;
+      }
+
       const nameInput = document.getElementById('guest-name');
       const wishInput = document.getElementById('guest-wish');
       const submitBtn = this.querySelector('button[type="submit"]');
@@ -926,41 +929,35 @@
       const date = new Date().toLocaleDateString('en-US');
       const newEntry = { name, wish, date };
 
-      // 1. Update UI immediately
-      const currentList = lastRenderedHash ? JSON.parse(lastRenderedHash) : [];
-      const updatedList = [newEntry, ...currentList];
-      renderAllWishes(updatedList);
-      wishesListEl.scrollTop = 0;
-
-      // 2. Save to Google Sheet via URLSearchParams
-      if (!isSheetConfigured()) {
-        try {
-          localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(updatedList));
-        } catch (err) {}
-        this.reset();
-        return;
-      }
-
       submitBtn.disabled = true;
       submitBtn.textContent = 'SENDING...';
-      try {
-        const formBody = new URLSearchParams();
-        formBody.append('name', newEntry.name);
-        formBody.append('wish', newEntry.wish);
-        formBody.append('date', newEntry.date);
 
-        await fetch(SHEET_API_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: formBody
+      try {
+        const latestRes = await fetch(`${BIN_URL}/latest`, {
+          headers: { 'X-Master-Key': JSONBIN_API_KEY }
         });
-        setTimeout(fetchWishesFromSheet, 1500);
+        const latestData = await latestRes.json();
+        const currentList = Array.isArray(latestData.record) ? latestData.record : [];
+        const updatedList = [newEntry, ...currentList];
+
+        await fetch(BIN_URL, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': JSONBIN_API_KEY
+          },
+          body: JSON.stringify(updatedList)
+        });
+
+        globalWishes = updatedList;
+        renderAllWishes(globalWishes);
+        wishesListEl.scrollTop = 0;
+        this.reset();
       } catch (err) {
-        console.warn('Error saving wish to Google Sheet:', err);
+        console.warn('Error saving wish:', err);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'SEND WISHES';
-        this.reset();
       }
     });
   </script>

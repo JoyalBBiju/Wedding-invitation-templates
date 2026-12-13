@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="We invite you to the wedding of Jerry &amp; Jefi | Wednesday, January 27, 2027 | Hill Garden Auditorium Manjakala" />
   <meta name="twitter:image" content="https://YOUR-LIVE-DOMAIN.com/og-preview.png" />
 
- <!-- ChungDoi Typography Stack + Cinzel + Fleur De Leah + Lavishly Yours -->
+  <!-- ChungDoi Typography Stack + Cinzel + Fleur De Leah + Lavishly Yours -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fleur+De+Leah&family=Lavishly+Yours&family=Montserrat:wght@300;400;500;600&family=Viaoda+Libre&family=The+Nautigal:wght@400;700&family=Ms+Madi&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@
 
   <style>
     body {
-      background-color: #F3F4F6;
+      background-color: #2B090C;
       color: #511419;
       margin: 0;
       padding: 0;
@@ -90,13 +90,20 @@
     .cover-card {
       position: relative;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background-color: #FFF9F0;
-      border-radius: 6px;
+      border-radius: 8px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-      padding: 36px 28px 40px;
+      padding: 40px 28px 44px;
       text-align: center;
       overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .cover-card {
+        max-width: 540px;
+        padding: 52px 44px 56px;
+      }
     }
 
     .cover-card-paper {
@@ -130,6 +137,12 @@
       filter: drop-shadow(-2px 4px 4px rgba(0,0,0,0.2));
     }
 
+    @media (min-width: 768px) {
+      .cover-flower-left, .cover-flower-right {
+        width: 175px;
+      }
+    }
+
     @media (max-width: 400px) {
       .cover-flower-left, .cover-flower-right {
         width: 115px;
@@ -141,17 +154,35 @@
       }
     }
 
-    /* Main Mobile-Centered App Container */
+    /* Responsive App Container: Mobile -> Tablet -> Desktop */
     .app-container {
       width: 100%;
-      max-width: 480px;
+      max-width: 100%;
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
       background-color: #FFF7EB;
-      box-shadow: 0 0 40px rgba(0,0,0,0.08);
+      box-shadow: 0 0 60px rgba(0,0,0,0.35);
       overflow-x: clip;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
+    }
+
+    @media (min-width: 640px) {
+      .app-container {
+        max-width: 640px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .app-container {
+        max-width: 760px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .app-container {
+        max-width: 880px;
+      }
     }
 
     .paper-overlay {
@@ -162,13 +193,19 @@
       opacity: 0.55;
     }
 
-    /* Envelope Layering */
+    /* Responsive Envelope Layering */
     .envelope-container { 
       position: relative; 
       width: 82%; 
-      max-width: 330px; 
+      max-width: 340px; 
       aspect-ratio: 333/384;
       margin: 0 auto; 
+    }
+
+    @media (min-width: 768px) {
+      .envelope-container {
+        max-width: 400px;
+      }
     }
     
     .envelope-bg {
@@ -266,9 +303,9 @@
         </div>
 
         <!-- Couple Short Names -->
-        <h1 class="font-viaoda text-[40px] leading-none text-cdRed">Jerry</h1>
-        <span class="text-[18px] font-bold text-cdRed my-1">&amp;</span>
-        <h1 class="font-viaoda text-[40px] leading-none text-cdRed">Jefi</h1>
+        <h1 class="font-viaoda text-[40px] md:text-[50px] leading-none text-cdRed">Jerry</h1>
+        <span class="text-[18px] md:text-[22px] font-bold text-cdRed my-1">&amp;</span>
+        <h1 class="font-viaoda text-[40px] md:text-[50px] leading-none text-cdRed">Jefi</h1>
 
         <!-- Divider with Flourish -->
         <div class="flex items-center justify-center gap-3 w-44 my-4">
@@ -278,8 +315,8 @@
         </div>
 
         <!-- Date & Cordially Invites -->
-        <p class="text-[16px] text-cdRed tracking-wide mb-3">January <span class="font-num font-medium">27</span>, <span class="font-num font-medium">2027</span></p>
-        <p class="text-[15px] text-cdRed/85 mb-6">Cordially Invites</p>
+        <p class="text-[16px] md:text-[18px] text-cdRed tracking-wide mb-3">January <span class="font-num font-medium">27</span>, <span class="font-num font-medium">2027</span></p>
+        <p class="text-[15px] md:text-[17px] text-cdRed/85 mb-6">Cordially Invites</p>
 
         <!-- Open Button -->
         <button onclick="openInvitation()" class="bg-cdRed text-white px-9 py-2.5 rounded-full text-[15px] font-serif tracking-wide shadow-lg hover:bg-[#681A20] hover:scale-105 transition cursor-pointer">
@@ -294,13 +331,16 @@
     <!-- Local Paper Texture Layer -->
     <div aria-hidden="true" class="paper-overlay pointer-events-none absolute inset-0 z-0"></div>
 
+    <!-- Floating Hearts Layer for Inside Page -->
+    <canvas id="page-hearts-canvas" aria-hidden="true" class="pointer-events-none fixed inset-0 z-[5]"></canvas>
+
     <!-- Subtle Auto-Scroll Status Indicator Pill -->
     <div id="scroll-status" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-cdRed/90 text-cdCream px-4 py-1.5 rounded-full text-[10px] font-sans uppercase tracking-widest shadow-lg z-40 opacity-0 pointer-events-none transition-opacity duration-300">
       Auto-Scroll Paused • Tap to Resume
     </div>
 
     <!-- Floating Music Button -->
-    <button id="music-toggle" onclick="toggleMusic(event)" title="Play / Pause Music" class="fixed bottom-6 right-6 lg:right-[calc(50%-220px)] w-12 h-12 rounded-full bg-cdRed text-cdGold shadow-2xl flex items-center justify-center border border-cdGold/40 z-40 hover:scale-110 transition hidden cursor-pointer">
+    <button id="music-toggle" onclick="toggleMusic(event)" title="Play / Pause Music" class="fixed bottom-6 right-6 lg:right-[calc(50%-410px)] w-12 h-12 rounded-full bg-cdRed text-cdGold shadow-2xl flex items-center justify-center border border-cdGold/40 z-40 hover:scale-110 transition hidden cursor-pointer">
       <i data-lucide="music" id="music-icon" class="w-5 h-5"></i>
     </button>
 
@@ -308,7 +348,7 @@
     <header class="relative z-10 flex flex-col items-center px-8 pt-14 pb-12 text-center">
       <img alt="" aria-hidden="true" src="castle-background.webp" class="pointer-events-none absolute max-w-none object-contain opacity-[0.12] left-1/2 top-[24%] w-[165%] -translate-x-1/2 mix-blend-multiply">
 
-      <p class="relative z-10 text-[14px] tracking-[0.2em] uppercase font-semibold text-cdRed mb-12">
+      <p class="relative z-10 text-[14px] md:text-[16px] tracking-[0.2em] uppercase font-semibold text-cdRed mb-12">
         KEEP THE DATE FREE
       </p>
 
@@ -326,71 +366,70 @@
 
       <!-- Couple Short Names with Clean Spacing Around Bold '&' -->
       <div class="relative z-10 mt-14 flex flex-col items-center gap-2">
-        <p class="font-viaoda text-[44px] leading-none text-cdRed">Jerry</p>
-        <span aria-hidden="true" class="bold-ampersand font-nautigal font-bold text-[52px] leading-none text-cdRed/80 my-1">&amp;</span>
-        <p class="font-viaoda text-[44px] leading-none text-cdRed">Jefi</p>
+        <p class="font-viaoda text-[44px] md:text-[58px] leading-none text-cdRed">Jerry</p>
+        <span aria-hidden="true" class="bold-ampersand font-nautigal font-bold text-[52px] md:text-[64px] leading-none text-cdRed/80 my-1">&amp;</span>
+        <p class="font-viaoda text-[44px] md:text-[58px] leading-none text-cdRed">Jefi</p>
       </div>
     </header>
 
     <!-- 2. CEREMONY INFO DARK RED CARD -->
     <section id="ceremony-section" class="relative z-10 mx-auto w-[88%] mb-16" data-aos="fade-up">
-      <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -right-[14%] bottom-[16%] z-20 w-[42%] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
+      <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -right-[10%] md:-right-[6%] bottom-[16%] z-20 w-[42%] max-w-[180px] md:max-w-[220px] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
 
-      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-6 py-10 text-center text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
+      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-6 md:px-10 py-10 md:py-12 text-center text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
         <img src="background.webp" alt="" class="pointer-events-none absolute inset-0 size-full object-cover mix-blend-multiply opacity-35">
 
         <div class="relative z-10 flex flex-col items-center gap-6">
-          <h2 class="text-[20px] font-bold uppercase tracking-[0.05em]">CEREMONY INFO</h2>
+          <h2 class="text-[20px] md:text-[24px] font-bold uppercase tracking-[0.05em]">CEREMONY INFO</h2>
 
           <!-- Families Grid with S/o & D/o -->
-          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-x-4 text-center w-full">
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-x-4 md:gap-x-8 text-center w-full max-w-[540px]">
             <div>
-              <p class="text-[10px] font-sans font-semibold tracking-[0.18em] text-cdCream/85 mb-1">S/o</p>
-              <p class="text-[12px] text-cdCream/70 italic mb-1">Mr. &amp; Mrs.</p>
-              <p class="text-[11px] font-bold uppercase tracking-wide">Baby Kutty V.T</p>
-              <p class="text-[11px] font-bold uppercase tracking-wide">Susamma Baby</p>
-              <p class="text-[9px] text-cdCream/75 mt-2 font-sans leading-relaxed">Vallamthitta Kripalayam<br/>Manjakala P.O, Kunnicode</p>
+              <p class="text-[10px] md:text-[11px] font-sans font-semibold tracking-[0.18em] text-cdCream/85 mb-1">S/o</p>
+              <p class="text-[12px] md:text-[14px] text-cdCream/70 italic mb-1">Mr. &amp; Mrs.</p>
+              <p class="text-[11px] md:text-[13px] font-bold uppercase tracking-wide">Baby Kutty V.T</p>
+              <p class="text-[11px] md:text-[13px] font-bold uppercase tracking-wide">Susamma Baby</p>
+              <p class="text-[9px] md:text-[11px] text-cdCream/75 mt-2 font-sans leading-relaxed">Vallamthitta Kripalayam<br/>Manjakala P.O, Kunnicode</p>
             </div>
             <div class="h-[80px] w-[1px] bg-cdCream/35"></div>
             <div>
-              <p class="text-[10px] font-sans font-semibold tracking-[0.18em] text-cdCream/85 mb-1">D/o</p>
-              <p class="text-[12px] text-cdCream/70 italic mb-1">Mr. &amp; Mrs.</p>
-              <p class="text-[11px] font-bold uppercase tracking-wide">G. Joy</p>
-              <p class="text-[11px] font-bold uppercase tracking-wide">Susamma Joy</p>
-              <p class="text-[9px] text-cdCream/75 mt-2 font-sans leading-relaxed">Pookuzhivila Veedu<br/>Podiyattuvila P.O, Valakom</p>
+              <p class="text-[10px] md:text-[11px] font-sans font-semibold tracking-[0.18em] text-cdCream/85 mb-1">D/o</p>
+              <p class="text-[12px] md:text-[14px] text-cdCream/70 italic mb-1">Mr. &amp; Mrs.</p>
+              <p class="text-[11px] md:text-[13px] font-bold uppercase tracking-wide">G. Joy</p>
+              <p class="text-[11px] md:text-[13px] font-bold uppercase tracking-wide">Susamma Joy</p>
+              <p class="text-[9px] md:text-[11px] text-cdCream/75 mt-2 font-sans leading-relaxed">Pookuzhivila Veedu<br/>Podiyattuvila P.O, Valakom</p>
             </div>
           </div>
 
-          <p class="text-[16px] italic text-cdCream/90 max-w-[260px] leading-relaxed">
+          <p class="text-[16px] md:text-[18px] italic text-cdCream/90 max-w-[320px] leading-relaxed">
             We joyfully announce the wedding of our children
           </p>
 
           <!-- Full Names -->
           <div class="flex flex-col items-center gap-2 my-2">
-            <h3 class="font-viaoda text-[42px] leading-tight text-cdCream">Jerin T Baby</h3>
-            <span class="font-madi font-bold text-[36px] text-cdCream/90">&amp;</span>
-            <h3 class="font-viaoda text-[42px] leading-tight text-cdCream">Jefi Joy</h3>
+            <h3 class="font-viaoda text-[42px] md:text-[52px] leading-tight text-cdCream">Jerin T Baby</h3>
+            <span class="font-madi font-bold text-[36px] md:text-[44px] text-cdCream/90">&amp;</span>
+            <h3 class="font-viaoda text-[42px] md:text-[52px] leading-tight text-cdCream">Jefi Joy</h3>
           </div>
 
           <!-- Church Ceremony Date, Time & Location Link -->
           <div class="flex flex-col items-center gap-3 pt-2">
-            <p class="text-[15px] leading-snug text-cdCream/85">
+            <p class="text-[15px] md:text-[17px] leading-snug text-cdCream/85">
               WEDDING CEREMONY AT<br/>
               <span class="font-semibold text-cdCream">Trinity Marthoma Church, Manjakala</span>
             </p>
-            <div class="flex items-center justify-between w-[205px] text-[11px] uppercase tracking-wider text-cdCream/80 mt-1">
+            <div class="flex items-center justify-between w-[205px] md:w-[230px] text-[11px] md:text-[12px] uppercase tracking-wider text-cdCream/80 mt-1">
               <span>AT <span class="font-num font-medium">11:30</span> AM</span>
               <span>WEDNESDAY</span>
             </div>
             <div class="flex items-center justify-center gap-4">
-              <span class="font-num text-[38px] font-medium leading-none tracking-wide">27</span>
+              <span class="font-num text-[38px] md:text-[44px] font-medium leading-none tracking-wide">27</span>
               <div class="h-[44px] w-px bg-cdCream/40"></div>
-              <div class="flex flex-col items-start text-left text-[13px] uppercase tracking-wider">
+              <div class="flex flex-col items-start text-left text-[13px] md:text-[14px] uppercase tracking-wider">
                 <span>JANUARY</span>
                 <span class="font-num font-medium tracking-widest">2027</span>
               </div>
             </div>
-            
           </div>
         </div>
       </div>
@@ -400,22 +439,22 @@
     <section class="relative z-10 py-6" data-aos="fade-up">
       <img src="castle-background.webp" alt="" class="pointer-events-none absolute -top-[8%] left-1/2 -translate-x-1/2 w-[150%] max-w-none opacity-[0.1] mix-blend-multiply">
       
-      <h2 class="text-[20px] font-bold uppercase tracking-[0.05em] text-center text-cdRed mb-6">PHOTO GALLERY</h2>
+      <h2 class="text-[20px] md:text-[24px] font-bold uppercase tracking-[0.05em] text-center text-cdRed mb-6">PHOTO GALLERY</h2>
       
       <div class="relative swiper wedding-coverflow w-full py-4">
         <div class="swiper-wrapper flex items-center">
-          <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/ecea39f444a73e23fd954fe352773eb4b8aee4ef2456ac19fb2509ddb8d86036.webp" class="w-full h-full object-cover rounded-xl" /></div>
-          <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/04a8649ceee2eff332103538e1ac6b36728133acea44620459cff461f1cc47dc.webp" class="w-full h-full object-cover rounded-xl" /></div>
-          <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/df9b8ca873278251b614e7201c133b5377ec27d832075fe4bb474127f7f9a91a.webp" class="w-full h-full object-cover rounded-xl" /></div>
-          <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/93361e2e48d6da5a00639fc4b690f1ecdf73283ccad851e9195d245102b0a4ea.webp" class="w-full h-full object-cover rounded-xl" /></div>
-          <div class="swiper-slide w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/93f7b08399279d6a858cab89086a5653e4f396acc5161de76b3f11c8027e4bce.webp" class="w-full h-full object-cover rounded-xl" /></div>
+          <div class="swiper-slide w-64 md:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/ecea39f444a73e23fd954fe352773eb4b8aee4ef2456ac19fb2509ddb8d86036.webp" class="w-full h-full object-cover rounded-xl" /></div>
+          <div class="swiper-slide w-64 md:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/04a8649ceee2eff332103538e1ac6b36728133acea44620459cff461f1cc47dc.webp" class="w-full h-full object-cover rounded-xl" /></div>
+          <div class="swiper-slide w-64 md:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/df9b8ca873278251b614e7201c133b5377ec27d832075fe4bb474127f7f9a91a.webp" class="w-full h-full object-cover rounded-xl" /></div>
+          <div class="swiper-slide w-64 md:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/93361e2e48d6da5a00639fc4b690f1ecdf73283ccad851e9195d245102b0a4ea.webp" class="w-full h-full object-cover rounded-xl" /></div>
+          <div class="swiper-slide w-64 md:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-white p-1.5"><img src="https://assets.chungdoi.com/photo-library/design/93f7b08399279d6a858cab89086a5653e4f396acc5161de76b3f11c8027e4bce.webp" class="w-full h-full object-cover rounded-xl" /></div>
         </div>
 
         <!-- Transparent Glass Prev / Next Arrows -->
-        <button type="button" aria-label="Previous Photo" class="gallery-prev absolute left-3 top-[45%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/30 hover:bg-white/60 active:scale-95 backdrop-blur-md border border-cdRed/25 text-cdRed flex items-center justify-center shadow-md transition cursor-pointer">
+        <button type="button" aria-label="Previous Photo" class="gallery-prev absolute left-3 md:left-6 top-[45%] -translate-y-1/2 z-20 w-10 h-10 md:w-11 md:h-11 rounded-full bg-white/30 hover:bg-white/60 active:scale-95 backdrop-blur-md border border-cdRed/25 text-cdRed flex items-center justify-center shadow-md transition cursor-pointer">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
-        <button type="button" aria-label="Next Photo" class="gallery-next absolute right-3 top-[45%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/30 hover:bg-white/60 active:scale-95 backdrop-blur-md border border-cdRed/25 text-cdRed flex items-center justify-center shadow-md transition cursor-pointer">
+        <button type="button" aria-label="Next Photo" class="gallery-next absolute right-3 md:right-6 top-[45%] -translate-y-1/2 z-20 w-10 h-10 md:w-11 md:h-11 rounded-full bg-white/30 hover:bg-white/60 active:scale-95 backdrop-blur-md border border-cdRed/25 text-cdRed flex items-center justify-center shadow-md transition cursor-pointer">
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
 
@@ -423,29 +462,29 @@
       </div>
     </section>
 
-<!-- 4. COUNTDOWN, RECEPTION INFO, CALENDAR & SIDE-BY-SIDE VENUES -->
+    <!-- 4. COUNTDOWN, RECEPTION INFO, CALENDAR & SIDE-BY-SIDE VENUES -->
     <section class="relative z-10 mx-auto w-[88%] my-12" data-aos="fade-up">
-      <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -left-[15%] -top-[12%] z-20 w-[34%] scale-x-[-1] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
+      <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -left-[10%] md:-left-[6%] -top-[10%] z-20 w-[34%] max-w-[160px] md:max-w-[200px] scale-x-[-1] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
 
-      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-5 py-10 text-center text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
+      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-5 md:px-10 py-10 md:py-12 text-center text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
         <img src="background.webp" alt="" class="pointer-events-none absolute inset-0 size-full object-cover mix-blend-multiply opacity-35">
 
         <div class="relative z-10 space-y-6">
           <!-- Countdown -->
           <div>
-            <p class="italic text-lg text-cdCream/80 mb-2">Countdown</p>
-            <div class="flex justify-center gap-4 text-center">
-              <div><span id="cd-days" class="font-num text-2xl font-medium">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">days</span></div>
-              <div><span id="cd-hours" class="font-num text-2xl font-medium">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">hours</span></div>
-              <div><span id="cd-mins" class="font-num text-2xl font-medium">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">min</span></div>
-              <div><span id="cd-secs" class="font-num text-2xl font-medium">00</span><br/><span class="text-[9px] font-sans uppercase tracking-widest text-cdCream/70">sec</span></div>
+            <p class="italic text-lg md:text-xl text-cdCream/80 mb-2">Countdown</p>
+            <div class="flex justify-center gap-4 md:gap-8 text-center">
+              <div><span id="cd-days" class="font-num text-2xl md:text-3xl font-medium">00</span><br/><span class="text-[9px] md:text-[10px] font-sans uppercase tracking-widest text-cdCream/70">days</span></div>
+              <div><span id="cd-hours" class="font-num text-2xl md:text-3xl font-medium">00</span><br/><span class="text-[9px] md:text-[10px] font-sans uppercase tracking-widest text-cdCream/70">hours</span></div>
+              <div><span id="cd-mins" class="font-num text-2xl md:text-3xl font-medium">00</span><br/><span class="text-[9px] md:text-[10px] font-sans uppercase tracking-widest text-cdCream/70">min</span></div>
+              <div><span id="cd-secs" class="font-num text-2xl md:text-3xl font-medium">00</span><br/><span class="text-[9px] md:text-[10px] font-sans uppercase tracking-widest text-cdCream/70">sec</span></div>
             </div>
           </div>
 
           <!-- January 2027 Calendar -->
-          <div class="bg-cdCream text-cdRed rounded-[10px] p-3.5 max-w-[280px] mx-auto">
-            <div class="text-center py-1.5 text-[24px] font-nautigal border-b border-cdRed/25 mb-2">January <span class="font-num text-[17px] font-semibold tracking-wider">2027</span></div>
-            <div class="grid grid-cols-7 gap-y-1.5 text-[11px] font-num font-medium">
+          <div class="bg-cdCream text-cdRed rounded-[10px] p-3.5 md:p-5 max-w-[280px] md:max-w-[330px] mx-auto">
+            <div class="text-center py-1.5 text-[24px] md:text-[28px] font-nautigal border-b border-cdRed/25 mb-2">January <span class="font-num text-[17px] md:text-[19px] font-semibold tracking-wider">2027</span></div>
+            <div class="grid grid-cols-7 gap-y-1.5 md:gap-y-2 text-[11px] md:text-[12px] font-num font-medium">
               <span class="font-sans opacity-60">Mo</span><span class="font-sans opacity-60">Tu</span><span class="font-sans opacity-60">We</span><span class="font-sans opacity-60">Th</span><span class="font-sans opacity-60">Fr</span><span class="font-sans opacity-60">Sa</span><span class="font-sans opacity-60">Su</span>
               <span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span>
               <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
@@ -462,21 +501,21 @@
 
           <!-- RECEPTION INFO -->
           <div class="space-y-2 pt-4 border-t border-cdCream/20">
-            <h2 class="text-[20px] font-bold uppercase tracking-[0.05em]">RECEPTION INFO</h2>
-            <p class="text-[13px] uppercase tracking-wider text-cdCream/80">THE RECEPTION WILL TAKE PLACE AT:</p>
+            <h2 class="text-[20px] md:text-[24px] font-bold uppercase tracking-[0.05em]">RECEPTION INFO</h2>
+            <p class="text-[13px] md:text-[14px] uppercase tracking-wider text-cdCream/80">THE RECEPTION WILL TAKE PLACE AT:</p>
           </div>
 
           <!-- Date & Time -->
           <div class="space-y-2 pt-3 border-t border-cdCream/20">
-            <div class="flex items-center justify-between w-[205px] mx-auto text-[11px] uppercase tracking-wider text-cdCream/80">
+            <div class="flex items-center justify-between w-[205px] md:w-[230px] mx-auto text-[11px] md:text-[12px] uppercase tracking-wider text-cdCream/80">
               <span><span class="font-num font-medium">01:00</span> PM</span>
               <span>WEDNESDAY</span>
             </div>
 
             <div class="flex items-center justify-center gap-4">
-              <span class="font-num text-[38px] font-medium leading-none tracking-wide">27</span>
+              <span class="font-num text-[38px] md:text-[44px] font-medium leading-none tracking-wide">27</span>
               <div class="h-[44px] w-px bg-cdCream/40"></div>
-              <div class="flex flex-col items-start text-left text-[13px] uppercase tracking-wider">
+              <div class="flex flex-col items-start text-left text-[13px] md:text-[14px] uppercase tracking-wider">
                 <span>JANUARY</span>
                 <span class="font-num font-medium tracking-widest">2027</span>
               </div>
@@ -484,18 +523,18 @@
           </div>
 
           <!-- Two-Column Side-by-Side Venues (Church & Auditorium) -->
-          <div class="pt-5 border-t border-cdCream/20">
-            <h3 class="text-[14px] font-bold uppercase tracking-[0.12em] text-cdCream/90 mb-5">LOCATIONS</h3>
+          <div class="pt-5 border-t border-cdCream/20 max-w-[560px] mx-auto">
+            <h3 class="text-[14px] md:text-[16px] font-bold uppercase tracking-[0.12em] text-cdCream/90 mb-5">LOCATIONS</h3>
 
-            <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-x-3 text-center">
+            <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-x-3 md:gap-x-8 text-center">
               <!-- Left Column: Church -->
               <div class="flex flex-col items-center justify-between">
                 <div>
-                  <p class="text-[9px] font-sans font-semibold uppercase tracking-widest text-cdCream/70 mb-1">WEDDING CEREMONY</p>
-                  <h4 class="text-[17px] leading-snug font-semibold mb-1">Trinity Marthoma Church</h4>
-                  <p class="text-[10px] font-sans text-cdCream/80 leading-relaxed mb-3">Manjakala, Kunnicode</p>
+                  <p class="text-[9px] md:text-[10px] font-sans font-semibold uppercase tracking-widest text-cdCream/70 mb-1">WEDDING CEREMONY</p>
+                  <h4 class="text-[17px] md:text-[20px] leading-snug font-semibold mb-1">Trinity Marthoma Church</h4>
+                  <p class="text-[10px] md:text-[12px] font-sans text-cdCream/80 leading-relaxed mb-3">Manjakala, Kunnicode</p>
                 </div>
-                <a href="https://maps.app.goo.gl/wJrXRhYE7ZARFrbe9" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 text-[9px] font-sans uppercase tracking-wider font-semibold border border-cdCream text-cdCream px-3.5 py-2 rounded-full hover:bg-cdCream hover:text-cdRed transition">
+                <a href="https://maps.app.goo.gl/wJrXRhYE7ZARFrbe9" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 text-[9px] md:text-[10px] font-sans uppercase tracking-wider font-semibold border border-cdCream text-cdCream px-4 py-2 rounded-full hover:bg-cdCream hover:text-cdRed transition">
                   <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
                   <span>Church</span>
                 </a>
@@ -507,11 +546,11 @@
               <!-- Right Column: Auditorium -->
               <div class="flex flex-col items-center justify-between">
                 <div>
-                  <p class="text-[9px] font-sans font-semibold uppercase tracking-widest text-cdCream/70 mb-1">WEDDING RECEPTION</p>
-                  <h4 class="text-[17px] leading-snug font-semibold mb-1">Hill Garden Auditorium</h4>
-                  <p class="text-[10px] font-sans text-cdCream/80 leading-relaxed mb-3">Manjakala, Pathanapuram Rd</p>
+                  <p class="text-[9px] md:text-[10px] font-sans font-semibold uppercase tracking-widest text-cdCream/70 mb-1">WEDDING RECEPTION</p>
+                  <h4 class="text-[17px] md:text-[20px] leading-snug font-semibold mb-1">Hill Garden Auditorium</h4>
+                  <p class="text-[10px] md:text-[12px] font-sans text-cdCream/80 leading-relaxed mb-3">Manjakala, Pathanapuram Rd</p>
                 </div>
-                <a href="https://maps.google.com/?q=Hill+Garden+Auditorium+Manjakala" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 text-[9px] font-sans uppercase tracking-wider font-semibold border border-cdCream text-cdCream px-3.5 py-2 rounded-full hover:bg-cdCream hover:text-cdRed transition">
+                <a href="https://maps.google.com/?q=Hill+Garden+Auditorium+Manjakala" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 text-[9px] md:text-[10px] font-sans uppercase tracking-wider font-semibold border border-cdCream text-cdCream px-4 py-2 rounded-full hover:bg-cdCream hover:text-cdRed transition">
                   <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
                   <span>Auditorium</span>
                 </a>
@@ -524,29 +563,29 @@
 
     <!-- 5. WEDDING DAY SCHEDULE -->
     <section class="relative z-10 mx-auto w-[88%] my-12" data-aos="fade-up">
-      <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -right-[14%] -top-[16%] z-20 w-[36%] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
+      <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -right-[10%] md:-right-[6%] -top-[14%] z-20 w-[36%] max-w-[165px] md:max-w-[205px] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
 
-      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-6 py-10 text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
+      <div class="relative overflow-hidden rounded-[13px] bg-cdRed px-6 md:px-10 py-10 md:py-12 text-cdCream shadow-[4px_4px_12px_rgba(0,0,0,0.25)]">
         <img src="background.webp" alt="" class="pointer-events-none absolute inset-0 size-full object-cover mix-blend-multiply opacity-35">
 
-        <h3 class="relative z-10 text-center text-[20px] uppercase font-bold tracking-[0.05em] mb-10">WEDDING DAY SCHEDULE</h3>
+        <h3 class="relative z-10 text-center text-[20px] md:text-[24px] uppercase font-bold tracking-[0.05em] mb-10">WEDDING DAY SCHEDULE</h3>
         
-        <div class="relative z-10 max-w-[290px] mx-auto">
+        <div class="relative z-10 max-w-[290px] md:max-w-[360px] mx-auto">
           <div class="absolute left-1/2 top-2 bottom-2 w-[1px] bg-cdCream/35 -translate-x-1/2"></div>
 
-          <div class="space-y-8 text-[15px]">
-            <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3">
-              <span class="text-right font-num text-[13px] font-medium tracking-wider">11:00 AM</span>
+          <div class="space-y-8 text-[15px] md:text-[17px]">
+            <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3 md:gap-5">
+              <span class="text-right font-num text-[13px] md:text-[14px] font-medium tracking-wider">11:00 AM</span>
               <span class="w-2.5 h-2.5 rounded-full bg-cdCream mx-auto relative z-10"></span>
               <span class="text-left text-cdCream/85">Welcome</span>
             </div>
-            <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3">
-              <span class="text-right font-num text-[13px] font-medium tracking-wider">11:30 AM</span>
+            <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3 md:gap-5">
+              <span class="text-right font-num text-[13px] md:text-[14px] font-medium tracking-wider">11:30 AM</span>
               <span class="w-2.5 h-2.5 rounded-full bg-cdCream mx-auto relative z-10"></span>
               <span class="text-left text-cdCream/85">Marriage</span>
             </div>
-            <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3">
-              <span class="text-right font-num text-[13px] font-medium tracking-wider">01:00 PM</span>
+            <div class="grid grid-cols-[1fr_24px_1fr] items-center gap-3 md:gap-5">
+              <span class="text-right font-num text-[13px] md:text-[14px] font-medium tracking-wider">01:00 PM</span>
               <span class="w-2.5 h-2.5 rounded-full bg-cdCream mx-auto relative z-10"></span>
               <span class="text-left text-cdCream/85">Reception</span>
             </div>
@@ -555,7 +594,7 @@
       </div>
     </section>
 
-<!-- 6. GUESTBOOK (Global Cloud Sync via JSONBin.io) -->
+    <!-- 6. GUESTBOOK (Global Cloud Sync via JSONBin.io) -->
     <section class="relative z-10 mx-auto w-[88%] p-7 md:p-10 bg-white/60 backdrop-blur-md rounded-[13px] border border-cdRed/15 shadow-sm" data-aos="fade-up">
       <h3 class="font-fleur text-[36px] md:text-[42px] leading-tight text-center text-cdRed mb-6">Send your wishes</h3>
       
@@ -587,14 +626,13 @@
     </div>
   </div>
 
-  
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script>
     lucide.createIcons();
 
-
-// 1. YOUTUBE AUDIO PLAYER
+    // ==========================================
+    // 1. YOUTUBE AUDIO PLAYER
     // ==========================================
     let ytPlayer;
     let ytReady = false;
@@ -808,56 +846,91 @@
     });
 
     // ==========================================
-    // 5. COVER HEARTS & COUNTDOWN
+    // 5. FLOATING HEARTS (COVER + INSIDE PAGE) & COUNTDOWN
     // ==========================================
-    (function initCoverHearts() {
-      const canvas = document.getElementById('cover-hearts-canvas');
-      const ctx = canvas.getContext('2d');
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resize);
-      resize();
+    (function initFloatingHearts() {
+      function startHeartCanvas(canvasId, options) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
 
-      const hearts = Array.from({ length: 18 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 6 + 5,
-        speedY: Math.random() * 0.4 + 0.2,
-        drift: Math.random() * 0.4 - 0.2,
-        opacity: Math.random() * 0.25 + 0.08,
-        light: Math.random() > 0.5
-      }));
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
 
-      function drawHeart(x, y, s, color, alpha) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.moveTo(0, s * 0.3);
-        ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.6, s * 0.4, 0, s * 1.4);
-        ctx.bezierCurveTo(s * 1.6, s * 0.4, s, -s * 0.5, 0, s * 0.3);
-        ctx.fill();
-        ctx.restore();
-      }
+        const hearts = Array.from({ length: options.count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * options.sizeRange + options.minSize,
+          speedY: Math.random() * 0.4 + 0.25,
+          drift: Math.random() * 0.4 - 0.2,
+          opacity: Math.random() * options.opacityRange + options.minOpacity,
+          altColor: Math.random() > 0.5
+        }));
 
-      function animate() {
-        if (document.getElementById('cover-gate').classList.contains('opened')) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        hearts.forEach(h => {
-          drawHeart(h.x, h.y, h.size, h.light ? '#F5E6D3' : '#9E2A36', h.opacity);
-          h.y -= h.speedY;
-          h.x += h.drift;
-          if (h.y < -20) {
-            h.y = canvas.height + 20;
-            h.x = Math.random() * canvas.width;
+        function drawHeart(x, y, s, color, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.3);
+          ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.6, s * 0.4, 0, s * 1.4);
+          ctx.bezierCurveTo(s * 1.6, s * 0.4, s, -s * 0.5, 0, s * 0.3);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function animate() {
+          const isCoverOpened = document.getElementById('cover-gate').classList.contains('opened');
+          if (options.onlyWhenClosed && isCoverOpened) return;
+
+          if (!options.onlyWhenClosed && !isCoverOpened) {
+            requestAnimationFrame(animate);
+            return;
           }
-        });
-        requestAnimationFrame(animate);
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          hearts.forEach(h => {
+            drawHeart(h.x, h.y, h.size, h.altColor ? options.colorA : options.colorB, h.opacity);
+            h.y -= h.speedY;
+            h.x += h.drift;
+            if (h.y < -20) {
+              h.y = canvas.height + 20;
+              h.x = Math.random() * canvas.width;
+            }
+          });
+          requestAnimationFrame(animate);
+        }
+        animate();
       }
-      animate();
+
+      // Opening Cover Gate Hearts
+      startHeartCanvas('cover-hearts-canvas', {
+        onlyWhenClosed: true,
+        count: 18,
+        minSize: 5,
+        sizeRange: 6,
+        minOpacity: 0.08,
+        opacityRange: 0.25,
+        colorA: '#F5E6D3',
+        colorB: '#9E2A36'
+      });
+
+      // Inside Invitation Page Hearts (Burgundy & Gold)
+      startHeartCanvas('page-hearts-canvas', {
+        onlyWhenClosed: false,
+        count: 20,
+        minSize: 5,
+        sizeRange: 6,
+        minOpacity: 0.12,
+        opacityRange: 0.22,
+        colorA: '#511419',
+        colorB: '#B58B2F'
+      });
     })();
 
     const weddingDate = new Date("2027-01-27T11:30:00+05:30").getTime();
@@ -878,7 +951,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-  // ==========================================
+    // ==========================================
     // 6. GLOBAL GUESTBOOK (JSONBIN.IO — ZERO SERVER)
     // ==========================================
     const JSONBIN_BIN_ID = '6b1e6afb75de94618d56fab7';

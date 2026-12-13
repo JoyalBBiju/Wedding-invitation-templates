@@ -875,7 +875,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // ==========================================
+  // ==========================================
     // 6. GLOBAL GUESTBOOK (JSONBIN.IO — ZERO SERVER)
     // ==========================================
     const JSONBIN_BIN_ID = '6b1d7f4875de94618d55de55';
@@ -910,29 +910,32 @@
     }
 
     async function fetchGlobalWishes() {
-      if (!JSONBIN_API_KEY || JSONBIN_API_KEY.includes('PASTE_YOUR')) return;
+      if (!JSONBIN_API_KEY || document.hidden) return;
       try {
         const res = await fetch(`${BIN_URL}/latest`, {
-          headers: { 'X-Master-Key': JSONBIN_API_KEY }
+          cache: 'no-store',
+          headers: {
+            'X-Master-Key': JSONBIN_API_KEY
+          }
         });
+        if (!res.ok) {
+          console.error('JSONBin fetch error:', res.status, await res.text());
+          return;
+        }
         const data = await res.json();
         globalWishes = Array.isArray(data.record) ? data.record : [];
         renderAllWishes(globalWishes);
       } catch (err) {
-        console.warn('Error loading wishes:', err);
+        console.error('Error loading wishes:', err);
       }
     }
 
-    // Load immediately & refresh every 5 seconds for all visitors worldwide
+    // Load immediately & refresh every 30 seconds while tab is visible
     fetchGlobalWishes();
-    setInterval(fetchGlobalWishes, 5000);
+    setInterval(fetchGlobalWishes, 30000);
 
     document.getElementById('wish-form').addEventListener('submit', async function(e) {
       e.preventDefault();
-      if (!JSONBIN_API_KEY || JSONBIN_API_KEY.includes('PASTE_YOUR')) {
-        alert('Please paste your JSONBin API Key first.');
-        return;
-      }
 
       const nameInput = document.getElementById('guest-name');
       const wishInput = document.getElementById('guest-wish');
@@ -950,13 +953,21 @@
 
       try {
         const latestRes = await fetch(`${BIN_URL}/latest`, {
-          headers: { 'X-Master-Key': JSONBIN_API_KEY }
+          cache: 'no-store',
+          headers: {
+            'X-Master-Key': JSONBIN_API_KEY
+          }
         });
+
+        if (!latestRes.ok) {
+          throw new Error(`Read failed (${latestRes.status})`);
+        }
+
         const latestData = await latestRes.json();
         const currentList = Array.isArray(latestData.record) ? latestData.record : [];
         const updatedList = [newEntry, ...currentList];
 
-        await fetch(BIN_URL, {
+        const putRes = await fetch(BIN_URL, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -965,12 +976,17 @@
           body: JSON.stringify(updatedList)
         });
 
+        if (!putRes.ok) {
+          throw new Error(`Save failed (${putRes.status})`);
+        }
+
         globalWishes = updatedList;
         renderAllWishes(globalWishes);
         wishesListEl.scrollTop = 0;
         this.reset();
       } catch (err) {
-        console.warn('Error saving wish:', err);
+        console.error('Error saving wish:', err);
+        alert('Could not send your wish (' + err.message + '). Please try again.');
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'SEND WISHES';

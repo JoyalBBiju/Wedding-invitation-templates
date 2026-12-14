@@ -645,13 +645,15 @@
       
       <form id="wish-form" class="space-y-4 font-sans max-w-[540px] mx-auto">
         <input type="text" id="guest-name" placeholder="Enter your name*" required class="w-full bg-transparent border border-cdRed/40 py-3 px-4 text-sm focus:outline-none focus:border-cdRed rounded-lg" />
-        
+
+        <textarea id="guest-wish" rows="3" placeholder="Enter your wishes*" required class="w-full bg-transparent border border-cdRed/40 py-3 px-4 text-sm focus:outline-none focus:border-cdRed rounded-lg"></textarea>
+
         <!-- Preset Wishes Dropdown -->
         <div class="relative">
           <select id="preset-wishes" aria-label="Choose a preset wish" class="w-full appearance-none bg-cdBeige/70 border border-cdRed/40 py-3 pl-4 pr-10 text-sm text-cdRed/80 focus:outline-none focus:border-cdRed rounded-lg cursor-pointer">
             <option value="">✨ Or choose a preset wish...</option>
-            <option value="Wishing Jerry & Jefi a lifetime filled with endless love, laughter, and beautiful memories together! ❤️💍">Classic: Lifetime of love &amp; laughter</option>
-            <option value="May God abundantly bless your union with peace, joy, and unwavering love every single day. Congratulations! 🙏✨">Christian Blessing: God bless your union</option>
+            <option value="Wishing Jerry & Jefi a lifetime filled with endless love, laughter, and beautiful memories together! ❤️💍"> Lifetime of love &amp; laughter</option>
+            <option value="May God abundantly bless your union with peace, joy, and unwavering love every single day. Congratulations! 🙏✨"> God bless your union</option>
             <option value="Two wonderful souls, one beautiful journey! Wishing you both a lifetime of happiness and togetherness. 🥂💕">Warm &amp; Joyful: Two wonderful souls</option>
             <option value="Congratulations on your wedding! May your love grow stronger with each passing year. ❤️🎉">Short &amp; Sweet: May your love grow stronger</option>
             <option value="Here’s to a lifetime of adventures, inside jokes, and endless happiness together. Happy Wedding Day! 🥳💖">Fun &amp; Friendly: Lifetime of adventures</option>
@@ -659,8 +661,6 @@
           <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-cdRed/70"></i>
         </div>
 
-        <textarea id="guest-wish" rows="3" placeholder="Enter your wishes*" required class="w-full bg-transparent border border-cdRed/40 py-3 px-4 text-sm focus:outline-none focus:border-cdRed rounded-lg"></textarea>
-        
         <button type="submit" class="w-auto px-8 py-2.5 mx-auto block bg-cdRed text-cdCream text-[12px] tracking-[0.15em] uppercase font-semibold hover:bg-[#681A20] transition rounded-full shadow-md cursor-pointer">
           SEND WISHES
         </button>

@@ -525,7 +525,7 @@
           <div class="space-y-2 pt-4 border-t border-cdCream/20">
             <h2 class="text-[20px] md:text-[24px] font-bold uppercase tracking-[0.05em]">RECEPTION INFO</h2>
             <p class="text-[13px] md:text-[14px] uppercase tracking-wider text-cdCream/80">THE RECEPTION WILL TAKE PLACE AT:</p>
-            <p  class="text-[13px] md:text-[14px] uppercase tracking-wider text-cdCream/80">Hill Garden Auditorium</p>
+            <p class="text-[13px] md:text-[14px] uppercase tracking-wider text-cdCream/80">Hill Garden Auditorium</p>
           </div>
 
           <!-- Date & Time -->
@@ -584,7 +584,7 @@
       </div>
     </section>
 
-<!-- 5. ENGAGEMENT & WEDDING DAY SCHEDULE -->
+    <!-- 5. ENGAGEMENT & WEDDING DAY SCHEDULE -->
     <section class="relative z-10 mx-auto w-[92%] sm:w-[88%] my-12" data-aos="fade-up">
       <img src="image_3be87c6f.webp" alt="" class="pointer-events-none absolute -right-[4%] sm:-right-[10%] md:-right-[6%] -top-[8%] sm:-top-[12%] z-20 w-[30%] sm:w-[36%] max-w-[165px] md:max-w-[205px] drop-shadow-[3px_4px_4px_rgba(0,0,0,0.35)] animate-float">
 
@@ -639,34 +639,34 @@
       </div>
     </section>
 
-<!-- 6. GUESTBOOK (Global Cloud Sync via JSONBin.io) -->
+    <!-- 6. GUESTBOOK (Global Cloud Sync via JSONBin.io) -->
     <section class="relative z-10 mx-auto w-[92%] sm:w-[88%] p-6 sm:p-7 md:p-10 bg-white/60 backdrop-blur-md rounded-[13px] border border-cdRed/15 shadow-sm" data-aos="fade-up">
       <h3 class="font-fleur text-[36px] md:text-[42px] leading-tight text-center text-cdRed mb-6">Send your wishes</h3>
       
       <form id="wish-form" class="space-y-4 font-sans max-w-[540px] mx-auto">
         <input type="text" id="guest-name" placeholder="Enter your name*" required class="w-full bg-transparent border border-cdRed/40 py-3 px-4 text-sm focus:outline-none focus:border-cdRed rounded-lg" />
 
-        <textarea id="guest-wish" rows="3" placeholder="Enter your wishes*" required class="w-full bg-transparent border border-cdRed/40 py-3 px-4 text-sm focus:outline-none focus:border-cdRed rounded-lg"></textarea>
+        <textarea id="guest-wish" rows="3" placeholder="Enter your wishes (or customize the preset above)" class="w-full bg-transparent border border-cdRed/40 py-3 px-4 text-sm focus:outline-none focus:border-cdRed rounded-lg"></textarea>
 
-        <!-- Preset Wishes Dropdown -->
+          <!-- Preset Wishes Dropdown -->
         <div class="relative">
           <select id="preset-wishes" aria-label="Choose a preset wish" class="w-full appearance-none bg-cdBeige/70 border border-cdRed/40 py-3 pl-4 pr-10 text-sm text-cdRed/80 focus:outline-none focus:border-cdRed rounded-lg cursor-pointer">
-            <option value="">✨ Or choose a preset wish...</option>
-            <option value="Wishing Jerry & Jefi a lifetime filled with endless love, laughter, and beautiful memories together! ❤️💍"> Lifetime of love &amp; laughter</option>
-            <option value="May God abundantly bless your union with peace, joy, and unwavering love every single day. Congratulations! 🙏✨"> God bless your union</option>
+            <option value="">✨ Choose a preset wish (optional)...</option>
+            <option value="Wishing Jerry & Jefi a lifetime filled with endless love, laughter, and beautiful memories together! ❤️💍">Classic: Lifetime of love &amp; laughter</option>
+            <option value="May God abundantly bless your union with peace, joy, and unwavering love every single day. Congratulations! 🙏✨">Christian Blessing: God bless your union</option>
             <option value="Two wonderful souls, one beautiful journey! Wishing you both a lifetime of happiness and togetherness. 🥂💕">Warm &amp; Joyful: Two wonderful souls</option>
             <option value="Congratulations on your wedding! May your love grow stronger with each passing year. ❤️🎉">Short &amp; Sweet: May your love grow stronger</option>
             <option value="Here’s to a lifetime of adventures, inside jokes, and endless happiness together. Happy Wedding Day! 🥳💖">Fun &amp; Friendly: Lifetime of adventures</option>
           </select>
           <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-cdRed/70"></i>
         </div>
-
+        
         <button type="submit" class="w-auto px-8 py-2.5 mx-auto block bg-cdRed text-cdCream text-[12px] tracking-[0.15em] uppercase font-semibold hover:bg-[#681A20] transition rounded-full shadow-md cursor-pointer">
           SEND WISHES
         </button>
       </form>
      
-<!-- Shared Wishes Wrapper (Shows automatically when wishes exist) -->
+      <!-- Shared Wishes Wrapper (Shows automatically when wishes exist) -->
       <div id="wishes-wrapper" class="hidden pt-6 mt-6 border-t border-cdRed/15 max-w-[540px] mx-auto">
         <h4 class="font-lavishly text-[30px] md:text-[34px] leading-snug text-center text-cdRed mb-4">
           Shared Wishes
@@ -779,7 +779,7 @@
       document.getElementById('ceremony-section').scrollIntoView({ behavior: 'smooth' });
     }
 
-   // ==========================================
+    // ==========================================
     // 2. SMART PAGE AUTO-SCROLL ENGINE
     // ==========================================
     let autoScrollEnabled = false;
@@ -818,10 +818,10 @@
       scrollAnimationId = requestAnimationFrame(autoScrollLoop);
     }
 
-    // Tap anywhere on the page (except buttons/inputs/gallery) to toggle pause/resume
+    // Tap anywhere on the page (except buttons/inputs/selects/gallery) to toggle pause/resume
     document.querySelector('.app-container').addEventListener('click', function (e) {
       if (!autoScrollEnabled) return;
-      if (e.target.closest('button, a, input, textarea, .swiper')) return;
+      if (e.target.closest('button, a, input, textarea, select, .swiper')) return;
       setAutoScrollState(!isAutoScrolling, isAutoScrolling);
     });
 
@@ -1117,16 +1117,35 @@
     fetchGlobalWishes();
     setInterval(fetchGlobalWishes, 30000);
 
+    // Auto-fill textarea when a preset wish is chosen
+    const presetSelectEl = document.getElementById('preset-wishes');
+    const wishTextareaEl = document.getElementById('guest-wish');
+
+    presetSelectEl.addEventListener('focus', () => setAutoScrollState(false, false));
+    presetSelectEl.addEventListener('change', function () {
+      if (this.value) {
+        wishTextareaEl.value = this.value;
+      }
+    });
+
     document.getElementById('wish-form').addEventListener('submit', async function(e) {
       e.preventDefault();
 
       const nameInput = document.getElementById('guest-name');
-      const wishInput = document.getElementById('guest-wish');
       const submitBtn = this.querySelector('button[type="submit"]');
 
       const name = nameInput.value.trim();
-      const wish = wishInput.value.trim();
-      if (!name || !wish) return;
+      const wish = wishTextareaEl.value.trim() || presetSelectEl.value.trim();
+
+      if (!name) {
+        nameInput.focus();
+        return;
+      }
+      if (!wish) {
+        alert('Please choose a preset wish from the dropdown or write your own wish.');
+        presetSelectEl.focus();
+        return;
+      }
 
       const date = new Date().toLocaleDateString('en-US');
       const newEntry = { name, wish, date };

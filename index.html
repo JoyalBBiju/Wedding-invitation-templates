@@ -280,6 +280,23 @@
       font-size: 13px;
       letter-spacing: 0.08em;
     }
+
+    /* Custom Thin Gold Scrollbar for Shared Wishes */
+    .wishes-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .wishes-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .wishes-scroll::-webkit-scrollbar-thumb {
+      background-color: #B58B2F;
+      border-radius: 9999px;
+    }
+    .wishes-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #B58B2F transparent;
+    }
+
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .animate-spin-slow { animation: spinSlow 6s linear infinite; }
     @keyframes drFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -694,7 +711,7 @@
         <h4 class="font-lavishly text-[30px] md:text-[34px] leading-snug text-center text-cdRed mb-4">
           Shared Wishes
         </h4>
-        <div id="wishes-list" class="space-y-3 max-h-56 overflow-y-auto pr-1"></div>
+        <div id="wishes-list" class="wishes-scroll space-y-3.5 max-h-[420px] overflow-y-auto pr-2.5"></div>
       </div>
     </section>
 
@@ -1110,12 +1127,9 @@
 
       wishesWrapperEl.classList.remove('hidden');
       wishesListEl.innerHTML = wishes.map(item => `
-        <div class="bg-white/75 p-4 rounded-lg border border-cdRed/15 wish-enter">
-          <div class="flex justify-between items-center mb-1">
-            <h4 class="font-bold text-sm text-cdRed font-sans">${escapeHTML(item.name)}</h4>
-            <span class="text-[10px] font-num text-cdRed/60">${escapeHTML(item.date)}</span>
-          </div>
-          <p class="text-xs text-cdRed/90 leading-relaxed font-sans">${escapeHTML(item.wish)}</p>
+        <div class="bg-[#FFFCF7]/95 px-5 py-4 rounded-xl border border-[#DFD1C0] shadow-[0_1px_3px_rgba(81,20,25,0.06)] wish-enter text-left">
+          <p class="font-serif italic text-[16px] md:text-[17px] text-[#3F2A26] leading-relaxed mb-2.5">${escapeHTML(item.wish)}</p>
+          <p class="font-num text-[10px] md:text-[11px] uppercase tracking-[0.22em] text-[#511419]/75">${escapeHTML(item.name)}</p>
         </div>
       `).join('');
     }

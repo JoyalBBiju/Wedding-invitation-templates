@@ -395,7 +395,7 @@
         <div class="relative z-10 flex flex-col items-center gap-6">
           <h2 class="text-[20px] md:text-[24px] font-bold uppercase tracking-[0.05em]">CEREMONY INFO</h2>
 
-        <!-- Families Grid with S/o & D/o (Side-by-Side on All Screens) -->
+          <!-- Families Grid with S/o & D/o (Side-by-Side on All Screens) -->
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-x-2.5 sm:gap-x-4 md:gap-x-8 text-center w-full max-w-[540px]">
             <div>
               <p class="text-[10px] md:text-[11px] font-sans font-semibold tracking-[0.18em] text-cdCream/85 mb-1">S/o</p>
@@ -425,7 +425,7 @@
             <h3 class="font-viaoda text-[34px] sm:text-[42px] md:text-[52px] leading-tight text-cdCream">Jefi Joy</h3>
           </div>
 
-          <!-- Church Ceremony Date, Time & Location Link -->
+          <!-- Church Ceremony Date, Time & Add to Calendar -->
           <div class="flex flex-col items-center gap-3 pt-2">
             <p class="text-[15px] md:text-[17px] leading-snug text-cdCream/85">
               WEDDING CEREMONY AT<br/>
@@ -442,6 +442,28 @@
                 <span>JANUARY</span>
                 <span class="font-num font-medium tracking-widest">2027</span>
               </div>
+            </div>
+
+            <!-- Add to Calendar Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-4">
+              <a
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Jerin+%26+Jefi&dates=20270127T060000Z/20270127T093000Z&details=Wedding+ceremony+of+Jerin+T+Baby+%26+Jefi+Joy+at+Trinity+Marthoma+Church,+Manjakala+(11:30+AM),+followed+by+reception+at+Hill+Garden+Auditorium+(01:00+PM).&location=Trinity+Marthoma+Church,+Manjakala,+Kunnicode"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center justify-center gap-1.5 bg-cdCream text-cdRed px-4 py-2 rounded-full text-[10px] sm:text-[11px] font-sans uppercase tracking-wider font-semibold hover:bg-white hover:scale-105 transition shadow-md cursor-pointer"
+              >
+                <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                <span>Google Calendar</span>
+              </a>
+
+              <button
+                type="button"
+                onclick="downloadWeddingICS()"
+                class="inline-flex items-center justify-center gap-1.5 border border-cdCream/80 text-cdCream px-4 py-2 rounded-full text-[10px] sm:text-[11px] font-sans uppercase tracking-wider font-semibold hover:bg-cdCream hover:text-cdRed transition cursor-pointer"
+              >
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                <span>Apple / Other (.ics)</span>
+              </button>
             </div>
           </div>
         </div>
@@ -550,7 +572,7 @@
           <div class="pt-5 border-t border-cdCream/20 max-w-[560px] mx-auto">
             <h3 class="text-[14px] md:text-[16px] font-bold uppercase tracking-[0.12em] text-cdCream/90 mb-5">LOCATIONS</h3>
 
-<div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-x-2.5 sm:gap-x-3 md:gap-x-8 text-center">
+            <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-x-2.5 sm:gap-x-3 md:gap-x-8 text-center">
               <!-- Left Column: Church -->
               <div class="flex flex-col items-center justify-between">
                 <div>
@@ -649,7 +671,7 @@
 
         <textarea id="guest-wish" rows="3" placeholder="Enter your wishes (or customize the preset above)" class="w-full bg-transparent border border-cdRed/40 py-3 px-4 text-sm focus:outline-none focus:border-cdRed rounded-lg"></textarea>
 
-          <!-- Preset Wishes Dropdown -->
+        <!-- Preset Wishes Dropdown -->
         <div class="relative">
           <select id="preset-wishes" aria-label="Choose a preset wish" class="w-full appearance-none bg-cdBeige/70 border border-cdRed/40 py-3 pl-4 pr-10 text-sm text-cdRed/80 focus:outline-none focus:border-cdRed rounded-lg cursor-pointer">
             <option value="">✨ Choose a preset wish (optional)...</option>
@@ -676,13 +698,13 @@
       </div>
     </section>
 
-<!-- BEST WISHES & JERRY WEDS JEFI FOOTER (Plain on the same beige page, no separate card box) -->
-    <div class="relative z-10 mx-auto w-[92%] sm:w-[88%] mt-10 mb-4 text-center" data-aos="fade-up">
+    <!-- BEST WISHES & JERRY WEDS JEFI FOOTER -->
+    <div class="relative z-10 mx-auto w-[92%] sm:w-[88%] mt-10 mb-4 text-center">
       <p class="font-serif italic text-[22px] md:text-[26px] font-bold text-cdRed tracking-wide mb-1.5">
         Cheers From the Crew
       </p>
       <p class="font-serif text-[13px] md:text-[15px] uppercase tracking-[0.22em] font-bold text-cdRed">
-        JEBIN T BABY <span class="text-cdGold mx-1.5">&bull;</span> JIJO JOY
+        JIJO JOY <span class="text-cdGold mx-1.5">&bull;</span> JEBIN T BABY
       </p>
 
       <!-- Gold Divider Line -->
@@ -697,9 +719,8 @@
 
       <!-- Wedding Date -->
       <p class="font-serif italic text-[16px] md:text-[18px] font-semibold text-cdRed mt-2.5 tracking-wide">
-        January 27, 2027
+        27 January 2027
       </p>
-    </div>
     </div>
   </div>
 
@@ -711,7 +732,7 @@
     // ==========================================
     // 1. YOUTUBE AUDIO PLAYER
     // ==========================================
-let ytPlayer;
+    let ytPlayer;
     let ytReady = false;
     let pendingPlay = false;
     let isPlaying = false;
@@ -845,12 +866,10 @@ let ytPlayer;
     window.addEventListener('wheel', function (e) {
       if (!autoScrollEnabled) return;
       if (e.deltaY < 0) {
-        // Scrolling UP -> Pause immediately and keep paused
         clearTimeout(manualScrollTimer);
         isManualScrolling = false;
         setAutoScrollState(false, true);
       } else if (e.deltaY > 0) {
-        // Scrolling DOWN -> Smoothly resume auto-scroll after gesture ends
         isManualScrolling = true;
         clearTimeout(manualScrollTimer);
         manualScrollTimer = setTimeout(() => {
@@ -872,12 +891,10 @@ let ytPlayer;
       const diffY = currentY - touchStartY;
 
       if (diffY > 8) {
-        // Finger moving DOWN = Page scrolling UP -> Pause and stay paused
         clearTimeout(manualScrollTimer);
         isManualScrolling = false;
         setAutoScrollState(false, true);
       } else if (diffY < -8) {
-        // Finger moving UP = Page scrolling DOWN -> Resume after swipe ends
         isManualScrolling = true;
         clearTimeout(manualScrollTimer);
         manualScrollTimer = setTimeout(() => {
@@ -1124,11 +1141,9 @@ let ytPlayer;
       }
     }
 
-    // Load immediately & refresh every 30 seconds while tab is visible
     fetchGlobalWishes();
     setInterval(fetchGlobalWishes, 30000);
 
-    // Auto-fill textarea when a preset wish is chosen
     const presetSelectEl = document.getElementById('preset-wishes');
     const wishTextareaEl = document.getElementById('guest-wish');
 
@@ -1205,6 +1220,45 @@ let ytPlayer;
         submitBtn.textContent = 'SEND WISHES';
       }
     });
+
+    // ==========================================
+    // 7. DOWNLOAD CALENDAR INVITE (.ICS)
+    // ==========================================
+    function downloadWeddingICS() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Jerin Weds Jefi//Wedding Invitation//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:jerin-weds-jefi-2027@jerin-weds-jefi.online',
+        'DTSTAMP:20261220T120000Z',
+        'DTSTART:20270127T060000Z',
+        'DTEND:20270127T093000Z',
+        'SUMMARY:Wedding of Jerin & Jefi',
+        'DESCRIPTION:Wedding ceremony of Jerin T Baby & Jefi Joy at Trinity Marthoma Church, Manjakala (11:30 AM).',
+        'LOCATION:Trinity Marthoma Church, Manjakala, Kunnicode',
+        'STATUS:CONFIRMED',
+        'BEGIN:VALARM',
+        'TRIGGER:-P1D',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Reminder: Wedding of Jerin & Jefi tomorrow!',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'Jerin-Weds-Jefi.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
   </script>
 </body>
 </html>

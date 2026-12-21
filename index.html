@@ -748,34 +748,40 @@
     </div>
   </div>
 
-  <!-- YouTube Live Modal with QR Code -->
+<!-- YouTube Live Modal with QR Code -->
   <div id="live-modal" onclick="closeLiveModal(event)" class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="relative w-full max-w-[340px] bg-cdBeige rounded-2xl border border-cdRed/20 shadow-2xl p-6 text-center text-cdRed">
-      <button type="button" onclick="closeLiveModal()" aria-label="Close" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-cdRed/10 hover:bg-cdRed/20 flex items-center justify-center text-cdRed transition cursor-pointer">
+    <div onclick="event.stopPropagation()" class="relative w-full max-w-[350px] bg-cdBeige rounded-2xl border border-cdRed/30 shadow-2xl p-6 text-center text-cdRed">
+      <button type="button" onclick="closeLiveModal()" aria-label="Close" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-cdRed/15 hover:bg-cdRed/25 flex items-center justify-center text-cdRed transition cursor-pointer">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
 
-      <div class="w-11 h-11 rounded-full bg-cdRed text-cdGold flex items-center justify-center mx-auto mb-3 shadow-md">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <div class="w-12 h-12 rounded-full bg-cdRed text-cdGold flex items-center justify-center mx-auto mb-3 shadow-md">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
         </svg>
       </div>
 
-      <h3 class="font-viaoda text-[26px] leading-tight text-cdRed mb-1">Watch Live</h3>
-      <p class="font-sans text-[11px] uppercase tracking-[0.14em] text-cdRed/70 mb-4">January 27, 2027 &bull; 11:30 AM IST</p>
+      <h3 class="font-viaoda text-[30px] leading-tight text-cdRed font-semibold mb-1.5">Watch Live</h3>
+      <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-cdRed mb-4">
+        January 27, 2027 &bull; 11:30 AM IST
+      </p>
 
       <!-- Auto-generated QR Code -->
-      <div class="bg-white p-3 rounded-xl border border-[#DFD1C0] shadow-inner inline-block mb-4">
+      <div class="bg-white p-3 rounded-xl border border-cdRed/20 shadow-inner inline-block mb-4">
         <img id="live-qr-img" src="" alt="YouTube Live QR Code" class="w-44 h-44 object-contain" />
       </div>
 
-      <p class="font-serif italic text-[15px] text-cdRed/80 mb-5">
+      <p class="font-serif italic text-[17px] font-semibold text-cdRed leading-snug mb-2">
         Scan the QR code or tap below to join us live on YouTube
       </p>
 
-      <a id="live-yt-link" href="https://www.youtube.com/@jj_jodi_official/live" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 w-full bg-cdRed text-cdCream px-5 py-2.5 rounded-full text-[11px] font-sans uppercase tracking-[0.14em] font-semibold hover:bg-[#681A20] transition shadow-md">
-        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        <span>Open YouTube Live</span>
+      <p class="font-sans text-[12px] font-medium text-cdRed/95 bg-cdRed/10 rounded-lg px-3 py-2 mb-5">
+        Subscribe &amp; tap the bell icon on our channel to get live updates!
+      </p>
+
+      <a id="live-yt-link" href="https://www.youtube.com/@jj_jodi_official/live" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 w-full bg-cdRed text-cdCream px-5 py-3 rounded-full text-[12px] font-sans uppercase tracking-[0.14em] font-semibold hover:bg-[#681A20] transition shadow-md">
+        <i data-lucide="external-link" class="w-4 h-4"></i>
+        <span>Subscribe &amp; Watch Live</span>
       </a>
     </div>
   </div>

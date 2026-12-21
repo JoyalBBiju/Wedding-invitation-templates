@@ -369,6 +369,11 @@
       Auto-Scroll Paused • Tap to Resume
     </div>
 
+    <!-- Floating YouTube Live Button -->
+    <button id="yt-live-toggle" onclick="openLiveModal(event)" title="Watch Wedding Live on YouTube" class="fixed bottom-20 right-5 sm:right-6 lg:right-[calc(50%-410px)] w-12 h-12 rounded-full bg-cdRed text-cdGold shadow-2xl flex items-center justify-center border border-cdGold/40 z-40 hover:scale-110 transition hidden cursor-pointer">
+      <i data-lucide="youtube" class="w-5 h-5"></i>
+    </button>
+
     <!-- Floating Music Button -->
     <button id="music-toggle" onclick="toggleMusic(event)" title="Play / Pause Music" class="fixed bottom-6 right-5 sm:right-6 lg:right-[calc(50%-410px)] w-12 h-12 rounded-full bg-cdRed text-cdGold shadow-2xl flex items-center justify-center border border-cdGold/40 z-40 hover:scale-110 transition hidden cursor-pointer">
       <i data-lucide="music" id="music-icon" class="w-5 h-5"></i>
@@ -479,7 +484,7 @@
                 class="inline-flex items-center justify-center gap-1.5 border border-cdCream/80 text-cdCream px-4 py-2 rounded-full text-[10px] sm:text-[11px] font-sans uppercase tracking-wider font-semibold hover:bg-cdCream hover:text-cdRed transition cursor-pointer"
               >
                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-                <span>Apple / Other (.ics)</span>
+                <span>Apple Calendar</span>
               </button>
             </div>
           </div>
@@ -741,6 +746,36 @@
     </div>
   </div>
 
+  <!-- YouTube Live Modal with QR Code -->
+  <div id="live-modal" onclick="closeLiveModal(event)" class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative w-full max-w-[340px] bg-cdBeige rounded-2xl border border-cdRed/20 shadow-2xl p-6 text-center text-cdRed">
+      <button type="button" onclick="closeLiveModal()" aria-label="Close" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-cdRed/10 hover:bg-cdRed/20 flex items-center justify-center text-cdRed transition cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="w-11 h-11 rounded-full bg-cdRed text-cdGold flex items-center justify-center mx-auto mb-3 shadow-md">
+        <i data-lucide="youtube" class="w-5 h-5"></i>
+      </div>
+
+      <h3 class="font-viaoda text-[26px] leading-tight text-cdRed mb-1">Watch Live</h3>
+      <p class="font-sans text-[11px] uppercase tracking-[0.14em] text-cdRed/70 mb-4">January 27, 2027 &bull; 11:30 AM IST</p>
+
+      <!-- Auto-generated QR Code -->
+      <div class="bg-white p-3 rounded-xl border border-[#DFD1C0] shadow-inner inline-block mb-4">
+        <img id="live-qr-img" src="" alt="YouTube Live QR Code" class="w-44 h-44 object-contain" />
+      </div>
+
+      <p class="font-serif italic text-[15px] text-cdRed/80 mb-5">
+        Scan the QR code or tap below to join us live on YouTube
+      </p>
+
+      <a id="live-yt-link" href="https://www.youtube.com/@jj_jodi_official/live" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 w-full bg-cdRed text-cdCream px-5 py-2.5 rounded-full text-[11px] font-sans uppercase tracking-[0.14em] font-semibold hover:bg-[#681A20] transition shadow-md">
+        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        <span>Open YouTube Live</span>
+      </a>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script>
@@ -929,6 +964,7 @@
       document.getElementById('cover-gate').classList.add('opened');
       document.body.classList.remove('locked');
       musicBtn.classList.remove('hidden');
+      document.getElementById('yt-live-toggle').classList.remove('hidden');
 
       setTimeout(() => {
         AOS.init({ once: true, offset: 40, duration: 800 });
@@ -1272,6 +1308,29 @@
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
+    }
+
+    // ==========================================
+    // 8. YOUTUBE LIVE MODAL & QR CODE
+    // ==========================================
+    const YOUTUBE_LIVE_URL = 'https://www.youtube.com/@jj_jodi_official/live';
+
+    const liveModal = document.getElementById('live-modal');
+    document.getElementById('live-yt-link').href = YOUTUBE_LIVE_URL;
+    document.getElementById('live-qr-img').src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=511419&bgcolor=FFFFFF&data=${encodeURIComponent(YOUTUBE_LIVE_URL)}`;
+
+    function openLiveModal(e) {
+      if (e) e.stopPropagation();
+      setAutoScrollState(false, false);
+      liveModal.classList.remove('hidden');
+      liveModal.classList.add('flex');
+    }
+
+    function closeLiveModal(e) {
+      if (e) e.stopPropagation();
+      liveModal.classList.add('hidden');
+      liveModal.classList.remove('flex');
     }
   </script>
 </body>

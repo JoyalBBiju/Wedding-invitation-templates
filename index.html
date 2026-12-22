@@ -748,7 +748,7 @@
     </div>
   </div>
 
-<!-- YouTube Live Modal with QR Code -->
+  <!-- YouTube Live Modal with QR Code -->
   <div id="live-modal" onclick="closeLiveModal(event)" class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="relative w-full max-w-[350px] bg-cdBeige rounded-2xl border border-cdRed/30 shadow-2xl p-6 text-center text-cdRed">
       <button type="button" onclick="closeLiveModal()" aria-label="Close" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-cdRed/15 hover:bg-cdRed/25 flex items-center justify-center text-cdRed transition cursor-pointer">
@@ -918,6 +918,32 @@
       if (e.target.closest('button, a, input, textarea, select, .swiper')) return;
       setAutoScrollState(!isAutoScrolling, isAutoScrolling);
     });
+
+    // Pause page auto-scroll when scrolling or touching inside the Shared Wishes list
+    const wishesScrollBox = document.getElementById('wishes-list');
+    if (wishesScrollBox) {
+      wishesScrollBox.addEventListener('wheel', function (e) {
+        e.stopPropagation();
+        if (autoScrollEnabled) {
+          clearTimeout(manualScrollTimer);
+          isManualScrolling = false;
+          setAutoScrollState(false, true);
+        }
+      }, { passive: true });
+
+      wishesScrollBox.addEventListener('touchstart', function (e) {
+        e.stopPropagation();
+        if (autoScrollEnabled) {
+          clearTimeout(manualScrollTimer);
+          isManualScrolling = false;
+          setAutoScrollState(false, true);
+        }
+      }, { passive: true });
+
+      wishesScrollBox.addEventListener('touchmove', function (e) {
+        e.stopPropagation();
+      }, { passive: true });
+    }
 
     // Pause when typing in Guestbook
     document.querySelectorAll('#wish-form input, #wish-form textarea').forEach(el => {
